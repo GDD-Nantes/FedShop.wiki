@@ -1,4 +1,4 @@
-The config allows users to control the cardinality of instances, defined in the templates (see [Template]()).
+The config allows users to control the cardinality of instances, defined in the templates (see [Template](https://github.com/mhoangvslev/RSFB/wiki/BSBM-dataset#template)).
 
 It is a yaml file, with some specific features.
 

@@ -62,7 +62,7 @@ Let's take a look at the template for `Vendor Dataset`:
 - There is only 1 vendor. This is because we want WatDiv to generate 1 vendor at a time, and defer the task of generating many vendors to the final users, thus we can control the number of sources.
 - There is no predicate in `Product`. This is because `Product` is only used as a reference, as discussed previously. 
 
-```
+```xml
 // ----- Product ----- //
 
 <type> ocp:Product {%product_n}

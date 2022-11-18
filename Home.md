@@ -45,3 +45,7 @@ This wiki will help you understand the RSBF framework.
 ├── docker-compose.yml                     # manage docker containers
 └── requirements.txt                       # Python dependencies
 ```
+
+# Produced datasets
+- Test datasets will be uploaded in [Release](https://github.com/mhoangvslev/RSFB/releases) for details
+- Larger datasets will be hosted elsewhere but will be referenced in this section.

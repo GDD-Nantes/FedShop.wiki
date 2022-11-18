@@ -13,7 +13,6 @@ This wiki will guide you
 │   │   ├── bsbm-offer.template            # template config for WatDiv, used by generate.py
 │   │   ├── bsbm-product.template 
 │   │   ├── bsbm-vendor.template
-│   │   └── test_assc_products-producer.sparql
 │   ├── plotter                            # queries to generate distribution analysis
 │   │   ├── product_feature_per_shop.sparql 
 │   │   ├── product_per_shop.sparql

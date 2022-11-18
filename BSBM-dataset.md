@@ -127,7 +127,7 @@ vendor:
 ```
 
 # Queries
-The queries are modified clones of the original [BSBM queries](http://wbsg.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/spec/ExploreUseCase/index.html#querymixes).
+The queries are modified clones of the original [BSBM queries](http://wbsg.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/spec/ExploreUseCase/index.html#querymixes) where annotations are used to mark constants for replacement downstream.
 
 Let's take a look at the `q01.sparql`:
 ```sparql
@@ -156,3 +156,5 @@ WHERE {
 ORDER BY ?label
 LIMIT 10
 ```
+
+`# const ?ProductType` tells the `query_tranformer` to replace `?ProductType` with any result after executing this query.

@@ -1,6 +1,11 @@
 Welcome to the RSFB wiki!
 
-This wiki will guide you 
+This wiki will help you understand the RSBF framework.
+
+# Table of contents
+1. BSBM dataset
+2. Create your own dataset
+3. Extend RSBF
 
 # Organisation
 

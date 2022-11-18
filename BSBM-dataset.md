@@ -1,8 +1,23 @@
+The [Berlin SPARQL Benchmark (BSBM)](https://www.researchgate.net/publication/220123872_The_Berlin_SPARQL_benchmark) aims to compare the performance of native RDF stores with the performance of SPARQL-to-SQL rewriters across architectures. The benchmark is built around an e-commerce use case in which a set of products is offered by different vendors and consumers have posted reviews about products. 
+
 # Template
 
+## What is it?
+
 A template is an intermediate representation of WatDiv configuration file.
+
 Refer to [WatDiv Dataset Description Language Tutorial](https://dsg.uwaterloo.ca/watdiv/watdiv-schema-tutorial) to write a correct config.
+
 Note that WatDiv is provided as is, which means there are bugs, some of which are fixed in [this version](https://github.com/mhoangvslev/watdiv).
+
+## How to write one?
+
+The schema is as follows:
+
+![Untitled](https://user-images.githubusercontent.com/19567683/202757314-66f82509-185f-4bf7-a573-b8a9094904ea.png)
+
+BSBM is originally a single-source dataset. In order to have many sources for federated context, we have to partition the schema.
+Realistically, `Product` and `Vendor` can exist independently. A `Product` is manufactured by many `Producer` and has many `ProductFeature` and `ProductType` so they can be generated from the same template, thus forming the `Product Dataset`. Similarly, an `Offer`is proposed by a `Vendor` so they can be in the same template, thus forming the `Vendor Dataset`. An `Offer` concerns a `Product`, so `Product` also appear in the Vendor Dataset, but only as a reference. The association `bsbm:product` is an **interlink** between two datasets.
 
 Here is a snippet of Product configuration
 ```xml
@@ -26,4 +41,60 @@ Here is a snippet of Product configuration
 </pgroup>
 
 </type>
+
+// ----- Product ----- //
+
+<type> ocp:Product {%product_id}
+
+<pgroup> 1.0
+#predicate rdfs:label string
+</pgroup>
+
+<pgroup> 1.0
+#predicate rdfs:comment string
+</pgroup>
+```
+
+- **IMPORTANT:** `{%producer_n}` and {%product_id} is the placeholder name for the configuration file, and their values will be injected into the template to form a functioning WatDiv config file.
+
+Let's take a look at the template for `Vendor Dataset`:
+- You can see that the same `{%product_n}` is re-used here for ease of reference later.
+- There is only 1 vendor. This is because we want WatDiv to generate 1 vendor at a time, and defer the task of generating many vendors to the final users, thus we can control the number of sources.
+- There is no predicate in `Product`. This is because `Product` is only used as a reference, as discussed previously. 
+
+```
+// ----- Product ----- //
+
+<type> ocp:Product {%product_n}
+</type>
+
+
+// ----- Vendor ----- //
+<type> shop:Vendor 1
+
+<pgroup> 1.0
+#predicate rdfs:label string
+</pgroup>
+
+<pgroup> 1.0
+#predicate rdfs:comment string
+</pgroup>
+
+</type>
+
+// ----- Offer ----- //
+<type> shop:Offer {%offer_n}
+
+<pgroup> 1.0
+#predicate bsbm:price integer
+</pgroup>
+
+</type>
+
+// [1] shop:Offer is related to [1] ocp:Product (drawn with a ZIPFIAN) with the probability 1.0 
+#association shop:Offer bsbm:product ocp:Product 2 1 1.0 ZIPFIAN
+
+// [1] shop:Offer is related to [1] shop:Vendor (drawn with a ZIPFIAN) with the probability 1.0 
+#association shop:Offer bsbm:vendor shop:Vendor 2 1
+
 ```

@@ -16,7 +16,7 @@ The schema is as follows:
 
 ![Untitled](https://user-images.githubusercontent.com/19567683/202757314-66f82509-185f-4bf7-a573-b8a9094904ea.png)
 
-The specification is as [follows](http://wbsg.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/spec/Dataset/index.html)
+We follow the specifications as given by the authors [here](http://wbsg.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/spec/Dataset/index.html)
 
 BSBM is originally a single-source dataset. In order to have many sources for federated context, we have to partition the schema.
 Realistically, `Product` and `Vendor` can exist independently. A `Product` is manufactured by many `Producer` and has many `ProductFeature` and `ProductType` so they can be generated from the same template, thus forming the `Product Dataset`. Similarly, an `Offer`is proposed by a `Vendor` so they can be in the same template, thus forming the `Vendor Dataset`. An `Offer` concerns a `Product`, so `Product` also appear in the Vendor Dataset, but only as a reference. The association `bsbm:product` is an **interlink** between two datasets.

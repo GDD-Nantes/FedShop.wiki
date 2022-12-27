@@ -162,3 +162,5 @@ LIMIT 10
 `# const ?ProductType` tells the `query_tranformer` to replace `?ProductType` with any result after executing this query.
 `# const ?constValue1 < ?value1` tells the `query_tranformer` to replace `?constValue1` any value that is smaller than `?value1`.
 
+## Important Notes:
+- When `FITLER` constraint follows the regular expression `FILTER\s+(.*)`, it will be disabled while replacing placeholders and restored for provenance queries. If `FILTER` follows `FILTER(.*)`, it will not disabled while replacing placeholders. 

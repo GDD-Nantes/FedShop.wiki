@@ -152,7 +152,7 @@ WHERE {
     ?product bsbm:productFeature ?ProductFeature2 . 
     ?product bsbm:productPropertyNumeric1 ?value1 . 
     
-    # const ?constValue1 $ ?value1
+    # const ?constValue1 < ?value1
 	FILTER (?value1 > ?constValue1) 
 }
 ORDER BY ?label
@@ -160,3 +160,5 @@ LIMIT 10
 ```
 
 `# const ?ProductType` tells the `query_tranformer` to replace `?ProductType` with any result after executing this query.
+`# const ?constValue1 < ?value1` tells the `query_tranformer` to replace `?constValue1` any value that is smaller than `?value1`.
+

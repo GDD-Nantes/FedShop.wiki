@@ -445,6 +445,6 @@ LIMIT 10
 ![rulegraph_batch1](https://user-images.githubusercontent.com/19567683/205608280-ea019e29-cc3f-4822-a593-c60f684a876b.png)
 
 ## Explanation
-- `start_generator_container`: start a `watdiv` docker container in standby mode. This is to avoid the hassle of compiling and installing `watdiv`. You have to configure `volume` in `docker-compose.yml` to point to your dataset folder (e.g `bsbm`).
+- `start_generator_container`: start a `<bsbm container>` (e.g `generator` and `sparql`) docker container in standby mode. In the case of its `generator`, this avoids the hassle of compiling and installing `watdiv`. You have to configure `volume` in `docker-compose-generator.yml` to point to your dataset folder (e.g `experiments/bsbm/model/watdiv`). In the case of its `sparql`, this avoids the hassle of installing and configuring manually virtuoso. You have to configure `volume` in `docker-compose-generator.yml` to point to the generated data folder (e.g `experiments/bsbm/model/exported`)
 
-- `generate_<autonomous component>`: generate every  `<autonomous component>` (e.g `vendor`, `product`, and `reviewer` in `bsbm`). In this step, 
+- `generate_<autonomous component>`: generate every  `<autonomous component>` (e.g `vendor`, `product`, and `reviewer` in `experiments/bsbm/model`). In this step, 

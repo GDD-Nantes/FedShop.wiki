@@ -20,10 +20,10 @@ The schema is as follows:
 
 We follow the specifications as given by the authors [here](http://wbsg.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/spec/Dataset/index.html)
 
-BSBM is originally a single-source dataset. In order to have many sources for federated context, we have to partition the schema.
-Realistically, `Product` and `Vendor` can exist independently. A `Product` is manufactured by many `Producer` and has many `ProductFeature` and `ProductType` so they can be generated from the same template, thus forming the `Product Dataset`. Similarly, an `Offer`is proposed by a `Vendor` so they can be in the same template, thus forming the `Vendor Dataset`. An `Offer` concerns a `Product`, so `Product` also appear in the Vendor Dataset, but only as a reference. The association `bsbm:product` is an **interlink** between two datasets.
+BSBM was originally a single-source dataset. In order to have many sources for federated context, we have to partition the schema.
+Realistically, `Product` and `Vendor` can exist independently. A `Product` is manufactured by many `Producer` and has many `ProductFeature` and `ProductType` so they can be generated from the same template, thus forming the `Product Dataset`. Similarly, an `Offer` is proposed by a `Vendor` so they can be in the same template, thus forming the `Vendor Dataset`. An `Offer` concerns a `Product`, so `Product` also appears in the Vendor Dataset, but only as a reference. The association `bsbm:product` is an **interlink** between two datasets.
 
-Here is a snippet of Product configuration
+Here is a snippet of the Product configuration
 ```xml
 #namespace	ocp=http://www.ocp.com/
 #namespace	bsbm=http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/
@@ -132,10 +132,10 @@ Here is a snippet of Product configuration
 
 </type>
 
-// Every products have serveral product type than others
+// Every product have several product type than others
 #association bsbm:Product rdf:type bsbm:ProductType 2 {%prod_type} 1.0 NORMAL
 
-// Every products have serveral product features
+// Every product have several product features
 #association bsbm:Product bsbm:productFeature bsbm:ProductFeature 2 {%feature_n} 1.0 NORMAL
 
 // Every product has a producer
@@ -320,31 +320,85 @@ Let's take a look at the template for `RatingSite Dataset`, pretty close to the 
 
 ## Configuration
 
-The config allows users to control the cardinality of instances, defined in the templates (see [Template](https://github.com/mhoangvslev/RSFB/wiki/BSBM-dataset#template)).
+The config allows users to control the cardinality of instances, defined in the templates (see [Template](https://github.com/mhoangvslev/RSFB/wiki/Current-idea-:-How-RSFB-work#template)).
 
 It is a yaml file, with some specific features.
 
 ```yaml
-product:
-  template: "bsbm-product.template"
-  scale_factor: 1
-  params:
-    # type
-    product_id: 100
-    producer_n: 200
-    feature_n: 70
-    prod_type: 60
-    # pgroup
-    # assocation
+generation:
+  n_batch: 3
+  n_query_instances: 10
+  verbose: true
+  stats:
+    confidence_level: 0.90
+  generator: 
+    #exec: "docker exec watdiv watdiv"
+    exec: "watdiv"
+    endpoint: "http://localhost:8000"
+    compose-file: "docker-compose-generator.yml"
+    container-name: "bsbm-watdiv"
+  sparql:
+    endpoint: "http://localhost:8890/sparql"
+    compose-file: "docker-compose-sparql.yml"
+    container-name: "bsbm-virtuoso"
+  schema:
+    # Configuration for ONE batch
+    product:
+      # Products are generated once, independant from vendor and person
+      template: "experiments/bsbm/model/watdiv/bsbm-product.template"
+      scale_factor: 1
+      params:
+        # type
+        product_n: 200000
+        producer_n: "${normal_dist: 3, 1, 50}"
+        feature_n: 50
+        prod_type: "${product_type_per_product: ${generation.schema.product.params.product_n}}"
+        # pgroup
+        productPropertyTextual4_p: 0.7
+        productPropertyTextual5_p: 0.8
+        productPropertyNumeric4_p: 0.7
+        productPropertyNumeric5_p: 0.8
 
-vendor:
-  template: "bsbm-vendor.template"
-  scale_factor: 1
-  params:
-    product_n: ${product.params.product_id} # Reuse the same number in "product" section
-    offer_n: 50
-    #vendor_n: 10
+    vendor:
+      template: "experiments/bsbm/model/watdiv/bsbm-vendor.template"
+      scale_factor: 1
+      params:
+        vendor_n: "${multiply: 10, ${generation.n_batch}}"
+        offer_n: "${normal_dist: 3, 1, 2000}" # specs: 100 productsVendorsRatio * 20 avgOffersPerProduct, ref: bsbmtools
+        product_n: "${generation.schema.product.params.product_n}"
+
+    ratingsite:
+      template: "experiments/bsbm/model/watdiv/bsbm-ratingsite.template"
+      scale_factor: 1
+      params:
+        #type
+        ratingsite_n: "${multiply: 10, ${generation.n_batch}}"
+        product_n: "${generation.schema.product.params.product_n}"
+        review_n: "${normal_dist: 3, 1, 10000}" # specs: 10000
+        person_n: "${divide: ${generation.schema.ratingsite.params.review_n}, 20}"
+
+        #pgroup
+        rating1_p: 0.7
+        rating2_p: 0.7
+        rating3_p: 0.7
+        rating4_p: 0.7
+
+evaluation:
+  engines:
+    fedx:
+      dir: "Federapp/target"
+      timeout: 10
 ```
+
+In the `generation` part, we can precise how many batches we want with `n_batch`, how many versions of a single query we want, to have the average execution time and average relevant source, to compare all queries through batch with `n_query_instances`.
+
+The most important part is `schema`, in which we can configure the schema used for one batch. We can specify the template we want to use when we generate `Product`, `Vendor`, or `RatingSite` with the field `template` associated with the corresponding template file.
+
+In `Product` `params` field, we can specify the number of the global products we want to generate with `product_n`, the number of producers per product, depending on a distribution law with `producer_n`, the number of features with `feature_n`, products type per product with `prod_type` and associate products property probability to add some property (numeric or textual) to our product. These properties act like literals. Finally, all products and associated links with them are shared between all sources in a catalog. So `Vendor` and `RatingSite` can pick up some products and associate links, and create links with another `Vendor` or `RatingSite` without specifically linking them because all the links are with the shared product!
+
+In `Vendor` `params` field, we can specify the number of vendors we want to generate with `vendor_n`. It depends on the number of batches we specified earlier, so you just need to change the "multiply number". For example, if you set the number of batches to 3 and the "multiply number" to 10, you generate at first 10 vendors, then 20 vendors, then 30 vendors. Moreover, we can specify the number of offers proposed by each vendor, depending on a distribution law with `offer_n`. Finally, the field `product_n` take the number of global product generated in the previous step.
+
+Finally, in `RatingSite` `params` field, we can specify the number of ratings we want to generate with `ratingsite_n`. Like the field `vendor_n` in the previous step, this field also depends on the number of batches we have specified, so we only need to change the "multiply number". Moreover, we can specify the number of reviews, depending on a distribution law with `review_n`. In the end, the field `person_n` depends on the field `review_n` to distribute all the reviews between reviewers. So you can just change the number at the end to set the number of reviewers, and the review will be separated fairly. Different` rating_p` fields act like `productProperty` fields.
 
 ## Queries
 The queries are modified clones of the original [BSBM queries](http://wbsg.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/spec/ExploreUseCase/index.html#querymixes) where annotations are used to mark constants for replacement downstream.
@@ -355,19 +409,23 @@ PREFIX bsbm-inst: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/instances/>
 PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
 
 SELECT DISTINCT ?product ?label
 WHERE { 
     ?product rdfs:label ?label .
     
     # const ?ProductType
-    ?product a ?ProductType .
+    ?product a ?localProductType .
+    ?localProductType owl:sameAs ?ProductType .
 
     # const ?ProductFeature1
-    ?product bsbm:productFeature ?ProductFeature1 . 
+    ?product bsbm:productFeature ?localProductFeature1 . 
+    ?localProductFeature1 owl:sameAs ?ProductFeature1 .
 
     # const ?ProductFeature2
-    ?product bsbm:productFeature ?ProductFeature2 . 
+    ?product bsbm:productFeature ?localProductFeature2 . 
+    ?localProductFeature2 owl:sameAs ?ProductFeature2 .
     ?product bsbm:productPropertyNumeric1 ?value1 . 
     
     # const ?constValue1 < ?value1
@@ -378,10 +436,10 @@ LIMIT 10
 ```
 
 `# const ?ProductType` tells the `query_tranformer` to replace `?ProductType` with any result after executing this query.
-`# const ?constValue1 < ?value1` tells the `query_tranformer` to replace `?constValue1` any value that is smaller than `?value1`.
+`# const ?constValue1 < ?value1` tells the `query_tranformer` to replace `?constValue1` any value that is smaller than `?value1` BUT if it's numerical attributes, we take a value in the lower quantile (0,25) (and for the opposite side, the upper quantile (0,75) ), else if it's a string value, we take the 10 most common words.
 
 ### Important Notes:
-- When `FITLER` constraint follows the regular expression `FILTER\s+(.*)`, it will be disabled while replacing placeholders and restored for provenance queries. If `FILTER` follows `FILTER(.*)`, it will not disabled while replacing placeholders. 
+- When `FITLER` constraint follows the regular expression `FILTER\s+(.*)`, it will be disabled while replacing placeholders and restored for provenance queries. If `FILTER` follows `FILTER(.*)`, it will not be disabled while replacing placeholders. 
 
 # General Workflow
 ![rulegraph_batch1](https://user-images.githubusercontent.com/19567683/205608280-ea019e29-cc3f-4822-a593-c60f684a876b.png)
@@ -389,4 +447,4 @@ LIMIT 10
 ## Explanation
 - `start_generator_container`: start a `watdiv` docker container in standby mode. This is to avoid the hassle of compiling and installing `watdiv`. You have to configure `volume` in `docker-compose.yml` to point to your dataset folder (e.g `bsbm`).
 
-- `generate_<autonomous component>`: generate every  `<autonomous component>` (e.g `vendor`, `product` and `reviewer` in `bsbm`). In this step, 
+- `generate_<autonomous component>`: generate every  `<autonomous component>` (e.g `vendor`, `product`, and `reviewer` in `bsbm`). In this step, 

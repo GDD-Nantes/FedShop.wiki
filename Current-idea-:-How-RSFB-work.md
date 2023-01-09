@@ -221,7 +221,7 @@ Let's take a look at the template for `Vendor Dataset`:
 
 - **IMPORTANT:** `{%product_n}` and `{%offer_n}` is the placeholder name for the configuration file, and their values will be injected into the template to form a functioning WatDiv config file.
 
-Let's take a look at the template for `RatingSite Dataset`:
+Let's take a look at the template for `RatingSite Dataset`, pretty close to the `Vendor Dataset`:
 - You can see that the same `{%product_n}` is re-used here for ease of reference later.
 - There is no predicate in `Product`. This is because `Product` is only used as a reference, as discussed previously. 
 
@@ -314,6 +314,8 @@ Let's take a look at the template for `RatingSite Dataset`:
 // Every generated existing bsbm:Review are related to [Many] bsbm:Person (drawn with a ZIPFIAN) with the probability 1.0 
 #association1 bsbm:Review rev:reviewer bsbm:Person 2 1 NORMAL NORMAL
 ```
+
+- **IMPORTANT:** `{%product_n}`, `{%person_n}`, `{%review_n}`, `{%rating1_p}`, `{%rating2_p}`, `{%rating3_p}` and `{%rating4_p}` is the placeholder name for the configuration file, and their values will be injected into the template to form a functioning WatDiv config file.
 
 ## Configuration
 

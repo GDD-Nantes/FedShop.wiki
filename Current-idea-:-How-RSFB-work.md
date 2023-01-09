@@ -223,6 +223,7 @@ Let's take a look at the template for `Vendor Dataset`:
 
 Let's take a look at the template for `RatingSite Dataset`, pretty close to the `Vendor Dataset`:
 - You can see that the same `{%product_n}` is re-used here for ease of reference later.
+- There is only 1 rating. This is because we want WatDiv to generate 1 rating at a time, and defer the task of generating many ratings to the final users, thus we can control the number of sources.
 - There is no predicate in `Product`. This is because `Product` is only used as a reference, as discussed previously. 
 
 ```xml

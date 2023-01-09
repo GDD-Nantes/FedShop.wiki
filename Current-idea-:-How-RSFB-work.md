@@ -44,11 +44,15 @@ Here is a snippet of Product configuration
 #predicate rdfs:comment string
 </pgroup>
 
+<pgroup> 1.0
+#predicate bsbm:country country
+</pgroup>
+
 </type>
 
 // ----- Product ----- //
 
-<type> ocp:Product {%product_id}
+<type> bsbm:Product {%product_n}
 
 <pgroup> 1.0
 #predicate rdfs:label string
@@ -57,9 +61,88 @@ Here is a snippet of Product configuration
 <pgroup> 1.0
 #predicate rdfs:comment string
 </pgroup>
+
+<pgroup> 1.0
+#predicate bsbm:productPropertyTextual1 string
+</pgroup>
+
+<pgroup> 1.0
+#predicate bsbm:productPropertyTextual2 string
+</pgroup>
+
+<pgroup> 1.0
+#predicate bsbm:productPropertyTextual3 string
+</pgroup>
+
+<pgroup> {%productPropertyTextual4_p}
+#predicate bsbm:productPropertyTextual4 string
+</pgroup>
+
+<pgroup> {%productPropertyTextual5_p}
+#predicate bsbm:productPropertyTextual5 string
+</pgroup>
+
+<pgroup> 1.0
+#predicate bsbm:productPropertyNumeric1 integer 1 2000 normal
+</pgroup>
+
+<pgroup> 1.0
+#predicate bsbm:productPropertyNumeric2 integer 1 2000 normal
+</pgroup>
+</type>
+
+<pgroup> 1.0
+#predicate bsbm:productPropertyNumeric3 integer 1 2000 normal
+</pgroup>
+</type>
+
+<pgroup> {%productPropertyNumeric4_p}
+#predicate bsbm:productPropertyNumeric4 integer 1 2000 normal
+</pgroup>
+
+<pgroup> {%productPropertyNumeric5_p}
+#predicate bsbm:productPropertyNumeric5 integer 1 2000 normal
+</pgroup>
+
+</type>
+
+// ----- ProductFeature ----- //
+<type> bsbm:ProductFeature {%feature_n}
+
+<pgroup> 1.0
+#predicate rdfs:label string
+</pgroup>
+
+<pgroup> 1.0
+#predicate rdfs:comment string
+</pgroup>
+
+</type>
+
+// ----- ProductType ----- //
+<type> bsbm:ProductType {%prod_type}
+
+<pgroup> 1.0
+#predicate rdfs:label string
+</pgroup>
+
+<pgroup> 1.0
+#predicate rdfs:comment string
+</pgroup>
+
+</type>
+
+// Every products have serveral product type than others
+#association bsbm:Product rdf:type bsbm:ProductType 2 {%prod_type} 1.0 NORMAL
+
+// Every products have serveral product features
+#association bsbm:Product bsbm:productFeature bsbm:ProductFeature 2 {%feature_n} 1.0 NORMAL
+
+// Every product has a producer
+#association bsbm:Product bsbm:producer bsbm:Producer 2 1 1.0 NORMAL
 ```
 
-- **IMPORTANT:** `{%producer_n}` and {%product_id} is the placeholder name for the configuration file, and their values will be injected into the template to form a functioning WatDiv config file.
+- **IMPORTANT:** `{%producer_n}`, `{%product_n}`, `{%feature_n}`, `{%prod_type}`, `{%productPropertyTextual4_p}`, `{%productPropertyTextual5_p}`, `{%productPropertyNumeric4_p}` and `{%productPropertyNumeric5_p}` is the placeholder name for the configuration file, and their values will be injected into the template to form a functioning WatDiv config file.
 
 Let's take a look at the template for `Vendor Dataset`:
 - You can see that the same `{%product_n}` is re-used here for ease of reference later.
@@ -67,14 +150,24 @@ Let's take a look at the template for `Vendor Dataset`:
 - There is no predicate in `Product`. This is because `Product` is only used as a reference, as discussed previously. 
 
 ```xml
+#namespace	ocp=http://www.ocp.com/
+#namespace	bsbm=http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/
+#namespace	rdfs=http://www.w3.org/2000/01/rdf-schema#
+#namespace	rdf=http://www.w3.org/1999/02/22-rdf-syntax-ns#
+#namespace	dc=http://purl.org/dc/elements/1.1/
+#namespace  foaf=http://xmlns.com/foaf/0.1/
+
+// ===== ENTITIES & LITERAL PROPERTIES ===== //
+
+
 // ----- Product ----- //
 
-<type> ocp:Product {%product_n}
+<type> bsbm:Product {%product_n}
 </type>
 
 
 // ----- Vendor ----- //
-<type> shop:Vendor 1
+<type> bsbm:Vendor 1
 
 <pgroup> 1.0
 #predicate rdfs:label string
@@ -84,24 +177,144 @@ Let's take a look at the template for `Vendor Dataset`:
 #predicate rdfs:comment string
 </pgroup>
 
-</type>
-
-// ----- Offer ----- //
-<type> shop:Offer {%offer_n}
+<pgroup> 1.0
+#predicate bsbm:country country
+</pgroup>
 
 <pgroup> 1.0
-#predicate bsbm:price integer
+#predicate foaf:homepage string
 </pgroup>
 
 </type>
 
-// [1] shop:Offer is related to [1] ocp:Product (drawn with a ZIPFIAN) with the probability 1.0 
-#association shop:Offer bsbm:product ocp:Product 2 1 1.0 ZIPFIAN
+// ----- Offer ----- //
+<type> bsbm:Offer {%offer_n}
 
-// [1] shop:Offer is related to [1] shop:Vendor (drawn with a ZIPFIAN) with the probability 1.0 
-#association shop:Offer bsbm:vendor shop:Vendor 2 1
+<pgroup> 1.0
+#predicate bsbm:price float 5 10000 normal
+</pgroup>
 
+<pgroup> 1.0
+#predicate bsbm:validFrom date
+</pgroup>
+
+<pgroup> 1.0
+#predicate bsbm:validTo date
+</pgroup>
+
+<pgroup> 1.0
+#predicate bsbm:deliveryDays integer 1 21
+</pgroup>
+
+<pgroup> 1.0
+#predicate bsbm:offerWebpage string
+</pgroup>
+
+</type>
+
+// Several bsbm:Offer is related to [1] bsbm:Vendor (drawn with a ZIPFIAN) with the probability 1.0 
+#association bsbm:Offer bsbm:vendor bsbm:Vendor 2 1 NORMAL NORMAL
+
+// Every existing bsbm:Offer is related to [1] bsbm:Product (drawn with a ZIPFIAN) with the probability 1.0 
+#association1 bsbm:Offer bsbm:product bsbm:Product 2 1 NORMAL NORMAL
 ```
+
+- **IMPORTANT:** `{%product_n}` and `{%offer_n}` is the placeholder name for the configuration file, and their values will be injected into the template to form a functioning WatDiv config file.
+
+Let's take a look at the template for `RatingSite Dataset`:
+- You can see that the same `{%product_n}` is re-used here for ease of reference later.
+- There is no predicate in `Product`. This is because `Product` is only used as a reference, as discussed previously. 
+
+```xml
+#namespace	bsbm=http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/
+#namespace	rdfs=http://www.w3.org/2000/01/rdf-schema#
+#namespace	rdf=http://www.w3.org/1999/02/22-rdf-syntax-ns#
+#namespace	dc=http://purl.org/dc/elements/1.1/
+#namespace  rev=http://purl.org/stuff/rev#
+#namespace  foaf=http://xmlns.com/foaf/0.1/
+
+// ===== ENTITIES & LITERAL PROPERTIES ===== //
+
+// ----- Product ----- //
+
+<type> bsbm:Product {%product_n}
+</type>
+
+// ----- RatingSite ----- //
+
+<type> bsbm:RatingSite 1
+
+<pgroup> 1.0
+#predicate rdfs:label string
+</pgroup>
+
+<pgroup> 1.0
+#predicate bsbm:country country
+</pgroup>
+
+</type>
+
+// ----- Person ----- //
+
+<type> bsbm:Person {%person_n}
+
+<pgroup> 1.0
+#predicate foaf:name name
+</pgroup>
+
+<pgroup> 1.0
+#predicate foaf:mbox_sha1sum integer
+</pgroup>
+
+<pgroup> 1.0
+#predicate bsbm:country country
+</pgroup>
+
+</type>
+
+// ----- Review ----- //
+<type> bsbm:Review {%review_n}
+
+<pgroup> 1.0
+#predicate bsbm:reviewDate date
+</pgroup>
+
+<pgroup> 1.0
+#predicate dc:title string
+</pgroup>
+
+<pgroup> 1.0
+#predicate rev:text string
+</pgroup>
+
+<pgroup> {%rating1_p}
+#predicate bsbm:rating1 integer 1 10 normal
+</pgroup>
+
+<pgroup> {%rating2_p}
+#predicate bsbm:rating2 integer 1 10 normal
+</pgroup>
+
+<pgroup> {%rating3_p}
+#predicate bsbm:rating3 integer 1 10 normal
+</pgroup>
+
+<pgroup> {%rating4_p}
+#predicate bsbm:rating4 integer 1 10 normal
+</pgroup>
+
+</type>
+
+// Every bsbm:Review is related to [1] bsbm:RatingSite (drawn with a ZIPFIAN) with the probability 1.0 
+#association bsbm:Review dc:publisher bsbm:RatingSite 2 1 NORMAL NORMAL
+
+// Every generated bsbm:Review is related to [1] bsbm:Product (drawn with a ZIPFIAN) with the probability 1.0 
+#association1 bsbm:Review bsbm:reviewFor bsbm:Product 2 1 NORMAL NORMAL
+
+// Every generated existing bsbm:Review are related to [Many] bsbm:Person (drawn with a ZIPFIAN) with the probability 1.0 
+#association1 bsbm:Review rev:reviewer bsbm:Person 2 1 NORMAL NORMAL
+```
+
 ## Configuration
 
 The config allows users to control the cardinality of instances, defined in the templates (see [Template](https://github.com/mhoangvslev/RSFB/wiki/BSBM-dataset#template)).

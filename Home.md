@@ -3,7 +3,7 @@ Welcome to the RSFB wiki!
 This wiki will help you understand the RSBF framework.
 
 # Table of contents
-1. Goal
+1. [Goal](https://github.com/mhoangvslev/RSFB/wiki/Goal)
 2. Bases ideas
 3. Current idea
 4. Extend RSBF

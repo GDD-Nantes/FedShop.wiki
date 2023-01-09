@@ -1,8 +1,10 @@
-The [Berlin SPARQL Benchmark (BSBM)](https://www.researchgate.net/publication/220123872_The_Berlin_SPARQL_benchmark) aims to compare the performance of native RDF stores with the performance of SPARQL-to-SQL rewriters across architectures. The benchmark is built around an e-commerce use case in which a set of products is offered by different vendors and consumers have posted reviews about products. 
+Realistic Synthetic Federated Benchmark (RSFB) use the [Berlin SPARQL Benchmark (BSBM)](https://www.researchgate.net/publication/220123872_The_Berlin_SPARQL_benchmark), aims to compare the performance of native RDF stores with the performance of SPARQL-to-SQL rewriters across architectures. The benchmark is built around an e-commerce use case in which a set of products is offered by different vendors and consumers have posted reviews about products. 
 
-# Template
+# Preparation
 
-## What is it?
+## Template
+
+### What is it?
 
 A template is an intermediate representation of WatDiv configuration file.
 
@@ -10,7 +12,7 @@ Refer to [WatDiv Dataset Description Language Tutorial](https://dsg.uwaterloo.ca
 
 Note that WatDiv is provided as is, which means there are bugs, some of which are fixed in [this version](https://github.com/mhoangvslev/watdiv).
 
-## How to write one?
+### How to write one?
 
 The schema is as follows:
 
@@ -100,7 +102,7 @@ Let's take a look at the template for `Vendor Dataset`:
 #association shop:Offer bsbm:vendor shop:Vendor 2 1
 
 ```
-# Configuration
+## Configuration
 
 The config allows users to control the cardinality of instances, defined in the templates (see [Template](https://github.com/mhoangvslev/RSFB/wiki/BSBM-dataset#template)).
 
@@ -128,7 +130,7 @@ vendor:
     #vendor_n: 10
 ```
 
-# Queries
+## Queries
 The queries are modified clones of the original [BSBM queries](http://wbsg.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/spec/ExploreUseCase/index.html#querymixes) where annotations are used to mark constants for replacement downstream.
 
 Let's take a look at the `q01.sparql`:
@@ -162,7 +164,7 @@ LIMIT 10
 `# const ?ProductType` tells the `query_tranformer` to replace `?ProductType` with any result after executing this query.
 `# const ?constValue1 < ?value1` tells the `query_tranformer` to replace `?constValue1` any value that is smaller than `?value1`.
 
-## Important Notes:
+### Important Notes:
 - When `FITLER` constraint follows the regular expression `FILTER\s+(.*)`, it will be disabled while replacing placeholders and restored for provenance queries. If `FILTER` follows `FILTER(.*)`, it will not disabled while replacing placeholders. 
 
 # General Workflow

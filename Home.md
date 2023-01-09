@@ -4,8 +4,8 @@ This wiki will help you understand the RSBF framework.
 
 # Table of contents
 1. [Goal](https://github.com/mhoangvslev/RSFB/wiki/Goal)
-2. [Bases ideas : Lead to RSFB](https://github.com/mhoangvslev/RSFB/wiki/Bases-ideas)
-3. [Current idea : How work RSFB](https://github.com/mhoangvslev/RSFB/wiki/Current-idea)
+2. [Bases ideas : Lead to RSFB](https://github.com/mhoangvslev/RSFB/wiki/Bases-ideas-:-Lead-to-RSFB)
+3. [Current idea : How RSFB work](https://github.com/mhoangvslev/RSFB/wiki/Current-idea-:-How-RSFB-work)
 4. [Extend RSFB](https://github.com/mhoangvslev/RSFB/wiki/Extend-RSFB)
 
 # Organisation

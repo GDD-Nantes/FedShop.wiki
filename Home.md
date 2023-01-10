@@ -1,6 +1,6 @@
 Welcome to the RSFB wiki!
 
-This wiki will help you understand the RSBF framework.
+This wiki will help you understand the RSFB framework.
 
 # Table of contents
 1. [Goal](https://github.com/mhoangvslev/RSFB/wiki/Goal)

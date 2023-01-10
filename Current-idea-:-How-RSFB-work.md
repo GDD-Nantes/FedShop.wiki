@@ -477,6 +477,17 @@ LIMIT 10
 
 # Demo
 
+## Setup
+
+For this demo, we have the following setup : 
+- Number of shops: 3, 6, 9 (batch 0, 1, 2)
+- Number of persons: 1, 2, 3
+- Number of nodes: 1000
+- Number of runs: 3 (3 executions per query)
+- Number of queries: 12 (and 10 versions of each queries)
+- All data are hosted in a single virtuoso store.
+- All queries are executed using RDF4J’s FedX engine. (We modified FedX to allow the forcing of the source selection)
+
 ## Repartition of data
 
 To have the representation of repartition of data, we first execute the following query on Virtuoso **ONLY WHEN ALL DATAS ARE DUMPED AND LOADED ON IT**: 
@@ -509,3 +520,7 @@ WHERE {
 GROUP BY ?graph
 ORDER BY ?graph
 ```
+
+Once we execute this query, we can retrieve the result in csv file and build a stacked bar plot to have the repartition of the data on all source we have.
+
+![Data Repartition](https://lh3.googleusercontent.com/keep-bbsk/AP6BvTSMh1yXO2wtUH2lqDsNxK3zrcUIx48qaqVR713LhYumRflZvNXMCk_A5WlSSwaS27zsYidn168vSBGrvYnv4DEMDhK8TobesM5srCIB6CdyNOEP=s512)

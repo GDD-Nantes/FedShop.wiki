@@ -527,7 +527,11 @@ Once we execute this query, we can retrieve the result in csv file and build a s
 
 We can see that the data follow the normal distribution law, as we set it in the previous part. 
 
-Moreover, thanks to `Realistic_Synthetic_Federated.ipynb` we can have these graphics that show us the reaction of queries execution time and relevant sources when we increase the number of sources : 
+## Graphics and their meanings
+
+### Graphics ...
+
+Thanks to `Realistic_Synthetic_Federated.ipynb` we can have these graphics that show us the reaction of queries execution time and relevant sources when we increase the number of sources : 
 
 - Number of relevant sources in percentage (distinct queries)
 
@@ -544,3 +548,15 @@ Moreover, thanks to `Realistic_Synthetic_Federated.ipynb` we can have these grap
 - Execution time in milliseconds (meaning query)
 
 ![image](https://user-images.githubusercontent.com/97732330/211435656-b23f4efa-fd7e-4752-a237-0e84b7698ee1.png)
+
+### ... And their meanings
+
+For each graphic we can conclude that: If we increase the number of sources, the number of relevant sources increases such as the execution time. In opposite to the ideal relevant source algorithm, which does not exist we can just approach it the most we can, the default relevant source algorithm output getting further and further away from the ideal output.
+
+# RSFB improvements compare to the bases idea that leads to RSFB
+
+With RSFB we can control the number of sameAs for each shop **AND** we can control the number of products for each shop. Moreover, we have a better execution time when we generate data, something who's looks impossible with the base ideas. But the most important is we can finally compare queries between each batch! It's impossible to do this with the base ideas and its means that the current idea is the better we have ... for the moment.
+
+# Conclusion
+
+Generating a challenging graph for Federated Shop is itself challenging. Moreover, generating realistic and random queries depending on data and keeping them for other batches is hard like generating data with a rational execution time. But RSFB solves all of these challenging problems!

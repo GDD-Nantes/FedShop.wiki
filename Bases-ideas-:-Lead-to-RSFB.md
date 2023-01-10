@@ -160,3 +160,47 @@ The limitation of this approach is the following points:
 - The generation of data takes a huge time. The propagation of domains through the data is quite inefficient (BFS propagation).
 
 # Second idea: Data Alignment
+
+## Difference between the Data Partitioning Strategy and the Data Alignment Strategy
+
+The main difference between the Data Partitioning Strategy and the Data Alignment Strategy is the generation of data. Indeed, we keep the same evaluation workflow, but the generation workflow is quite different. And we explain this difference. 
+
+### Partitioning to Replication + Alignment
+
+In the first strategy, we generate with [gMark](https://arxiv.org/pdf/1511.08386.pdf) only one file and then we split it into different `Vendor`'s sites. In the second strategy, we generate with [gMark](https://arxiv.org/pdf/1511.08386.pdf) n files, n is the number of `Vendor`'s sites we want to have. This allows us to better control the repartition of data, things we cannot do in the previous strategy. To link all these files, we need to **replicate** some `Product` on another file. On this other file, we add a sameAs triple, and the sub-graph link to the replicated `Product`.
+
+## Experiments
+
+### Setup
+
+The following experiments have this setup:
+- Number of shops: 10, 50 (initially, we have 100 shops too, but it take a too long time to execute)
+- Number of nodes: 100000
+- Number of runs: 3 (3 executions per query)
+- Number of queries: 20
+- All data are hosted in a single virtuoso store.
+- All queries are executed using RDF4J’s FedX engine. (We modified FedX to allow the forcing of the source selection)
+
+### Graphics and their meanings
+
+#### Graphics ...
+
+The following graphic present the repartition of data for this experiment.
+
+![image](https://user-images.githubusercontent.com/97732330/211597930-591b82da-ff37-4d54-96fc-c8d7cb1599d3.png)
+
+The following graphic is to compare the number of relevant sources (source selection is not correct) called of all queries for each batch.
+
+![image](https://user-images.githubusercontent.com/97732330/211598044-78e64ca0-8cad-4cba-aee5-f328d64b1d88.png)
+
+The following graphic is to compare the execution time in milliseconds of all queries for each batch.
+
+![image](https://user-images.githubusercontent.com/97732330/211598206-7634a2fe-834e-4453-975d-4de9328b098f.png)
+
+#### ... and their meanings
+
+We cannot compare each batch between them because it's hard to keep similar queries between different batches of the benchmark and because we have only 2 points on graphics...
+
+## Limitation
+
+We have the same problems as the first strategy, but in this case, we can now control the repartition of data across all shops.

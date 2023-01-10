@@ -530,13 +530,17 @@ We can see that the data follow the normal distribution law, as we set it in the
 Moreover, thanks to `Realistic_Synthetic_Federated.ipynb` we can have these graphics that show us the reaction of queries execution time and relevant sources when we increase the number of sources : 
 
 - Number of relevant sources in percentage (distinct queries)
+
 ![image](https://user-images.githubusercontent.com/97732330/211435436-cf7aede7-5373-4b4a-a6b9-3ffb2eccb676.png)
 
 - Number of relevant sources in percentage (meaning query)
+
 ![image](https://user-images.githubusercontent.com/97732330/211435495-4578b1ab-be23-4668-80ce-63da6cf1a47f.png)
 
 - Execution time in milliseconds (distinct queries)
+
 ![image](https://user-images.githubusercontent.com/97732330/211435580-7946a4bb-3f38-4a51-a33d-e82c2c1e2a0e.png)
 
 - Execution time in milliseconds (meaning query)
+
 ![image](https://user-images.githubusercontent.com/97732330/211435656-b23f4efa-fd7e-4752-a237-0e84b7698ee1.png)

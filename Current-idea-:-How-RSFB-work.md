@@ -447,4 +447,30 @@ LIMIT 10
 ## Explanation
 - `start_generator_container`: start a `<bsbm container>` (e.g `generator` and `sparql`) docker container in standby mode. In the case of its `generator`, this avoids the hassle of compiling and installing `watdiv`. You have to configure `volume` in `docker-compose-generator.yml` to point to your dataset folder (e.g `experiments/bsbm/model/watdiv`). In the case of its `sparql`, this avoids the hassle of installing and configuring manually virtuoso. You have to configure `volume` in `docker-compose-generator.yml` to point to the generated data folder (e.g `experiments/bsbm/model/exported`)
 
-- `generate_<autonomous component>`: generate every  `<autonomous component>` (e.g `vendor`, `product`, and `reviewer` in `experiments/bsbm/model`). In this step, 
+- `generate_<autonomous component>`: generate every  `<autonomous component>` (e.g `vendor`, `product`, and `reviewer` in `experiments/bsbm/model`) with WatDiv, following bsbm template, describe in [Template](https://github.com/mhoangvslev/RSFB/wiki/Current-idea-:-How-RSFB-work#template) part.
+
+- `split_products`: split a product global reference into a product global reference and a product source reference.
+
+- `agg_product_<source>`: rename global product reference into local product reference and add a `sameAs` predicate between this local product reference and the global product reference for every `<source>` file (e.g `vendor` and `person`).
+
+- `make_virtuoso_ingest_command_for_<source>`: ingest all `<source>` (e.g `vendor` and `person`) data files to virtuoso.
+
+- `restart_virtuoso`: restart virtuoso to avoid data loading problem.
+
+- `ingest_virtuoso_next_batches`: add newly generating data to virtuoso after cleaning virtuoso.
+
+- `build_value_selection_query`: take raw queries and generate a selection pool of values for placeholders, define in [Queries](https://github.com/mhoangvslev/RSFB/wiki/Current-idea-:-How-RSFB-work#queries) part.
+
+- `exec_value_selection_query`: execute previous `value_selection_query` to have some results to inject constants in placeholders, define in [Queries](https://github.com/mhoangvslev/RSFB/wiki/Current-idea-:-How-RSFB-work#queries) part.
+
+- `create_workload_value_selection`: create workload files for each variation of queries with all possible values.
+
+- `instanciate_workload`: create different versions of the previous raw query and injects constants depending on the result of the previous step.
+
+- `build_provenance_query`: add `GRAPH` clause around each triple to have all the sources of the triple contact to have the whole result.
+
+- `exec_provenance_query`: execute the previous provenance query to have all the contacted sources for each triple, needed if we want to have the ideal execution time and relevant source contacted for each meanings query (force the source for each triple with our custom FedX engine).
+
+- `compute_metrics`: compute all the necessary metrics from the resulting output we get (execution time and relevant source for each triple) for one batch!
+
+- `merge_metrics`: merge all the batches metrics into one metrics file to do some statistics on it in `Realistic_Synthetic_Federated.ipynb`

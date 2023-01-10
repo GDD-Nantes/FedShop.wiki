@@ -47,6 +47,7 @@ WHERE {
 ```
 
 The result of this query is that:
+
 | tp1   | tp2   |
 |-------|-------|
 | Shop1 | Shop1 |
@@ -67,6 +68,17 @@ The result of this query is that:
 | Shop6 | Shop1 |
 | Shop6 | Shop2 |
 | Shop6 | Shop4 |
+
+Then we apply `DISTINCT` on each column:
+
+| tp1   | tp2   |
+|-------|-------|
+| Shop1 | Shop1 |
+| Shop2 | Shop2 |
+| Shop3 | Shop4 |
+| Shop4 |  |
+| Shop5 |  |
+| Shop6 |  |
 
 # First idea: Data Partitioning
 

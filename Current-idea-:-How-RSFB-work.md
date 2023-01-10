@@ -521,6 +521,24 @@ GROUP BY ?graph
 ORDER BY ?graph
 ```
 
-Once we execute this query, we can retrieve the result in csv file and build a stacked bar plot to have the repartition of the data on all source we have.
+Once we execute this query, we can retrieve the result in csv file and build a stacked bar plot to have the repartition of the data on all sources we have :
 
 ![image](https://user-images.githubusercontent.com/97732330/211433933-b61ee072-bb99-4f0b-9078-1ad007b79c28.png)
+
+We can see that the data follow the normal distribution law, as we set it in the previous part. 
+
+Moreover, thanks to `Realistic_Synthetic_Federated.ipynb` we can have these graphics that show us the reaction of queries execution time and relevant sources when we increase the number of sources : 
+
+- Number of relevant sources in percentage (distinct queries)
+![image](https://user-images.githubusercontent.com/97732330/211434479-3c130a55-a3ec-4635-ae7c-9fb114e295b2.png)
+
+- Number of relevant sources in percentage (meaning query)
+![image](https://user-images.githubusercontent.com/97732330/211434594-41db2258-805d-4a6e-a1c3-06ec957c83d3.png)
+
+- Execution time in milliseconds (distinct queries)
+![image](https://user-images.githubusercontent.com/97732330/211434673-8bac8e88-1363-4ea5-9414-03bd0752f96a.png)
+
+- Execution time in milliseconds (meaning query)
+![image](https://user-images.githubusercontent.com/97732330/211434718-2777eb2e-f2a4-418b-a005-050a449f41a8.png)
+
+

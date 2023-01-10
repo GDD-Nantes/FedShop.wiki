@@ -474,3 +474,38 @@ LIMIT 10
 - `compute_metrics`: compute all the necessary metrics from the resulting output we get (execution time and relevant source for each triple) for one batch!
 
 - `merge_metrics`: merge all the batches metrics into one metrics file to do some statistics on it in `Realistic_Synthetic_Federated.ipynb`
+
+# Demo
+
+## Repartition of data
+
+To have the representation of repartition of data, we first execute the following query on Virtuoso **ONLY WHEN ALL DATAS ARE DUMPED AND LOADED ON IT**: 
+```sparql
+SELECT ?graph (COUNT(?type) AS ?nb_types) (COUNT(?sameas) AS ?nb_sameas) ((COUNT(?object) - COUNT(?sameas) - COUNT(?type)) AS ?nb_objects) ((COUNT(?literal) - COUNT(?object)) AS ?nb_literals)
+WHERE {
+   {
+      GRAPH ?graph {
+         ?s rdf:type ?type .
+      } .
+      FILTER REGEX(STR(?graph), "(vendor)|(person)")
+   } UNION {
+      GRAPH ?graph {
+         ?s owl:sameAs ?sameas .
+      } .
+      FILTER REGEX(STR(?graph), "(vendor)|(person)")
+   } UNION {
+      GRAPH ?graph {
+         ?s ?p ?object .
+         FILTER CONTAINS(STR(?object), "http://")
+      } .
+      FILTER REGEX(STR(?graph), "(vendor)|(person)")
+   } UNION {
+      GRAPH ?graph {
+         ?s ?p ?literal
+      } .
+      FILTER REGEX(STR(?graph), "(vendor)|(person)")
+   }
+}
+GROUP BY ?graph
+ORDER BY ?graph
+```

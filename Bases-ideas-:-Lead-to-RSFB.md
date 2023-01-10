@@ -114,6 +114,6 @@ WHERE {
 }
 ```
 
-Then, we apply the [ideal relevant sources algorithm](https://github.com/mhoangvslev/RSFB/wiki/Bases-ideas-:-Lead-to-RSFB#how-we-can-get-ideal-relevant-sources?)
+Then, we apply the [ideal relevant sources algorithm](https://github.com/mhoangvslev/RSFB/wiki/Bases-ideas-:-Lead-to-RSFB#How-we-can-get-ideal-relevant-sources?)
 
 # Second idea: Data Alignment

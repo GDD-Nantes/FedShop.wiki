@@ -14,6 +14,38 @@ Moreover, we need to define some derivated metrics of relevant sources:
 - `relevant_sources_selectivity`: the total number of relevant sources of a query. In the above example, we have 6 relevant sources for the first triple and 3 relevant sources for the second triple, so the `relevant_sources_selectivity` is equal to 6+3 = 9.
 - `tp_specific_relevant_sources_selectivity`: the total number of **distinct** relevant sources of a query. So we do not count relevant sources who're already counted by another triple. In the above example, we have 6 relevant sources for the first triple, and 3 relevant sources for the second triple **but** these 3 relevant sources are already counted in the previous number of relevant sources' triple. So the `tp_specific_relevant_sources_selectivity` is equal to 6.
 
+## How we can get ideal relevant sources?
+
+Consider the following query:
+
+```sparql
+SELECT ?product
+WHERE {
+   ?vendor ocp:sell ?product .
+   ?product owl:sameAs <http://www.ocp.com/Product1>
+}
+```
+
+To get the ideal relevant sources of each triple, we first build a new query by adding `GRAPH` clauses around each triple:
+
+```sparql
+SELECT ?product
+WHERE {
+   GRAPH ?tp1 { ?vendor ocp:sell ?product } .
+   GRAPH ?tp2 { ?product owl:sameAs <http://www.ocp.com/Product1> }
+}
+```
+
+And we replace the current `SELECT` clause with a new `SELECT DISTINCT` clause with for variables all the graphs variables:
+
+```sparql
+SELECT DISTINCT ?tp1 ?tp2
+WHERE {
+   GRAPH ?tp1 { ?vendor ocp:sell ?product } .
+   GRAPH ?tp2 { ?product owl:sameAs <http://www.ocp.com/Product1> }
+}
+```
+
 # First idea: Data Partitioning
 
 The first idea of building a federated benchmark is to generate only one file with [gMark](https://arxiv.org/pdf/1511.08386.pdf) with multiple `Vendor` and split all the triple to `Vendor`. One shop corresponds to one `Vendor` and all the linked triples are on the `Vendor`'s site. The other triples that are not linked to the `Vendor`'s site are considered as shared between all sites. If two `Vendor` sell the same `Product`, we add the sameAs predicate between these 2 `Product`. In the end, we have n+1 named graphs (n `Vendor` and 1 shared entities named graph). Moreover, with a config file, we tell to our custom FedX engine to consider a named graph as an endpoint, and all the named graphs and associate triples are stored in Virtuoso.

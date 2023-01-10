@@ -13,3 +13,37 @@ And then, the second triple asks some source, but not all of them, if they have 
 Moreover, we need to define some derivated metrics of relevant sources: 
 - `relevant_sources_selectivity`: the total number of relevant sources of a query. In the above example, we have 6 relevant sources for the first triple and 3 relevant sources for the second triple, so the `relevant_sources_selectivity` is equal to 6+3 = 9.
 - `tp_specific_relevant_sources_selectivity`: the total number of **distinct** relevant sources of a query. So we do not count relevant sources who're already counted by another triple. In the above example, we have 6 relevant sources for the first triple, and 3 relevant sources for the second triple **but** these 3 relevant sources are already counted in the previous number of relevant sources' triple. So the `tp_specific_relevant_sources_selectivity` is equal to 6.
+
+# First idea: Data Partitioning
+
+The first idea of building a federated benchmark is to generate only one file with [gMark](https://arxiv.org/pdf/1511.08386.pdf) with multiple `Vendor` and split all the triple to `Vendor`. One shop corresponds to one `Vendor` and all the linked triples are on the `Vendor`'s site. The other triples that are not linked to the `Vendor`'s site are considered as shared between all sites. If two `Vendor` sell the same `Product`, we add the sameAs predicate between these 2 `Product`. In the end, we have n+1 named graphs (n `Vendor` and 1 shared entities named graph). Moreover, with a config file, we tell to our custom FedX engine to consider a named graph as an endpoint, and all the named graphs and associate triples are stored in Virtuoso.
+
+For the queries, [gMark](https://arxiv.org/pdf/1511.08386.pdf) generates them, depending on generated data. Moreover, [gMark](https://arxiv.org/pdf/1511.08386.pdf) allowed us to specify the number of triples in a single query, the shape of a query, and other things. You can check this in their [GitHub](https://github.com/gbagan/gmark). But, it generates only queries with variables, and so with no constants or filter clauses. So we add constants depending on query results and pick one random data from the output, and replace the corresponding variable with a constant, pick up earlier. This allows queries to have some constants **and** return results. Moreover, the reason why we add constants to queries is that with only variables, a query always contacts all available sources, so we cannot see anything for relevant sources. So it was necessary to add constants to queries to see the evolution of contacted sources with a growing number of sources.
+
+Below, we can see an example of a generated query:
+
+```sparql
+PREFIX : <http://example.org/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT DISTINCT ?x0 ?x1
+WHERE {
+   ?x0 owl:sameAs ?x1 .
+   ?x0 owl:sameAs ?x2 .
+   ?x1 owl:sameAs ?x3 . 
+}
+```
+
+Become this query with constants:
+
+```sparql
+PREFIX : <http://example.org/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+SELECT DISTINCT ?x1
+WHERE {
+   <http://example.org/s1169/OtherProduct_1081> owl:sameAs ?x1 .
+   <http://example.org/s1169/OtherProduct_1081> owl:sameAs ?x2 .
+   ?x1 owl:sameAs ?x3 .
+}
+```
+
+# Second idea: Data Alignment

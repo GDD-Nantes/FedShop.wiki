@@ -122,4 +122,32 @@ Moreover, we execute the query on our custom FedX engine without the force-relev
 
 ## Experiments
 
+### Setup
+
+The following experiments have this setup:
+- Number of shops: 20, 40, 60, 80, 100
+- Number of nodes: 10000
+- Number of runs: 3 (3 executions per query)
+- Number of queries: 20
+- All data are hosted in a single virtuoso store.
+- All queries are executed using RDF4J’s FedX engine. (We modified FedX to allow the forcing of the source selection)
+
+### Graphics and their meanings
+
+#### Graphics ...
+
+The following graphics present the repartition of data for this experiment.
+
+![image](https://user-images.githubusercontent.com/97732330/211585302-2e087d6f-c69c-4af4-8c85-c95441ce9f5a.png)
+
+The following graphics is to compare the number of relevant sources (source selection is not correct) called of all queries for each batch.
+
+![image](https://user-images.githubusercontent.com/97732330/211585424-db5683d0-22eb-4050-9f22-8af129c87ee5.png)
+
+The following graphics is to compare the execution time of all queries for each batch.
+
+![image](https://user-images.githubusercontent.com/97732330/211585542-3470796a-01d9-466e-806c-0f932d094ba8.png)
+
+#### ... and their meanings
+
 # Second idea: Data Alignment

@@ -46,6 +46,28 @@ WHERE {
 }
 ```
 
+The result of this query is that:
+| tp1   | tp2   |
+|-------|-------|
+| Shop1 | Shop1 |
+| Shop1 | Shop2 |
+| Shop1 | Shop4 |
+| Shop2 | Shop1 |
+| Shop2 | Shop2 |
+| Shop2 | Shop4 |
+| Shop3 | Shop1 |
+| Shop3 | Shop2 |
+| Shop3 | Shop4 |
+| Shop4 | Shop1 |
+| Shop4 | Shop2 |
+| Shop4 | Shop4 |
+| Shop5 | Shop1 |
+| Shop5 | Shop2 |
+| Shop5 | Shop4 |
+| Shop6 | Shop1 |
+| Shop6 | Shop2 |
+| Shop6 | Shop4 |
+
 # First idea: Data Partitioning
 
 The first idea of building a federated benchmark is to generate only one file with [gMark](https://arxiv.org/pdf/1511.08386.pdf) with multiple `Vendor` and split all the triple to `Vendor`. One shop corresponds to one `Vendor` and all the linked triples are on the `Vendor`'s site. The other triples that are not linked to the `Vendor`'s site are considered as shared between all sites. If two `Vendor` sell the same `Product`, we add the sameAs predicate between these 2 `Product`. In the end, we have n+1 named graphs (n `Vendor` and 1 shared entities named graph). Moreover, with a config file, we tell to our custom FedX engine to consider a named graph as an endpoint, and all the named graphs and associate triples are stored in Virtuoso.

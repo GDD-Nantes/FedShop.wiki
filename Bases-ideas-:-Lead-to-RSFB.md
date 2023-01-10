@@ -136,18 +136,27 @@ The following experiments have this setup:
 
 #### Graphics ...
 
-The following graphics present the repartition of data for this experiment.
+The following graphic present the repartition of data for this experiment.
 
 ![image](https://user-images.githubusercontent.com/97732330/211585302-2e087d6f-c69c-4af4-8c85-c95441ce9f5a.png)
 
-The following graphics is to compare the number of relevant sources (source selection is not correct) called of all queries for each batch.
+The following graphic is to compare the number of relevant sources (source selection is not correct) called of all queries for each batch.
 
 ![image](https://user-images.githubusercontent.com/97732330/211585424-db5683d0-22eb-4050-9f22-8af129c87ee5.png)
 
-The following graphics is to compare the execution time of all queries for each batch.
+The following graphic is to compare the execution time in milliseconds of all queries for each batch.
 
 ![image](https://user-images.githubusercontent.com/97732330/211585542-3470796a-01d9-466e-806c-0f932d094ba8.png)
 
 #### ... and their meanings
+
+We cannot compare each batch between them because it's hard to keep similar queries between different batches of the benchmark and the injection of constants are not consistent.
+
+## Limitation
+
+The limitation of this approach is the following points:
+- We cannot control the number of sameAs predicates for each site. It's hard with [gMark](https://arxiv.org/pdf/1511.08386.pdf) to generate consistent data.
+- We cannot compare queries per batch the execution time and the number of source selection per triple because of generation of queries depend on data, regenerated for each batch for good data partitioning. Moreover, the injection of constant is not consistent.
+- The generation of data takes a huge time. The propagation of domains through the data is quite inefficient (BFS propagation).
 
 # Second idea: Data Alignment

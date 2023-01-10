@@ -523,4 +523,4 @@ ORDER BY ?graph
 
 Once we execute this query, we can retrieve the result in csv file and build a stacked bar plot to have the repartition of the data on all source we have.
 
-![Data Repartition](https://lh3.googleusercontent.com/keep-bbsk/AP6BvTSMh1yXO2wtUH2lqDsNxK3zrcUIx48qaqVR713LhYumRflZvNXMCk_A5WlSSwaS27zsYidn168vSBGrvYnv4DEMDhK8TobesM5srCIB6CdyNOEP=s512)
+![image](https://user-images.githubusercontent.com/97732330/211433933-b61ee072-bb99-4f0b-9078-1ad007b79c28.png)

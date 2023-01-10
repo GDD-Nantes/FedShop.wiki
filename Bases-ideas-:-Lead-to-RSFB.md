@@ -84,6 +84,8 @@ The above result is **all sources contact** for **each triple**.
 
 # First idea: Data Partitioning
 
+## Explanation
+
 The first idea of building a federated benchmark is to generate only one file with [gMark](https://arxiv.org/pdf/1511.08386.pdf) with multiple `Vendor` and split all the triple to `Vendor`. One shop corresponds to one `Vendor` and all the linked triples are on the `Vendor`'s site. The other triples that are not linked to the `Vendor`'s site are considered as shared between all sites. If two `Vendor` sell the same `Product`, we add the sameAs predicate between these 2 `Product`. In the end, we have n+1 named graphs (n `Vendor` and 1 shared entities named graph). Moreover, with a config file, we tell to our custom FedX engine to consider a named graph as an endpoint, and all the named graphs and associate triples are stored in Virtuoso.
 
 For the queries, [gMark](https://arxiv.org/pdf/1511.08386.pdf) generates them, depending on generated data. Moreover, [gMark](https://arxiv.org/pdf/1511.08386.pdf) allowed us to specify the number of triples in a single query, the shape of a query, and other things. You can check this in their [GitHub](https://github.com/gbagan/gmark). But, it generates only queries with variables, and so with no constants or filter clauses. So we add constants depending on query results and pick one random data from the output, and replace the corresponding variable with a constant, pick up earlier. This allows queries to have some constants **and** return results. Moreover, the reason why we add constants to queries is that with only variables, a query always contacts all available sources, so we cannot see anything for relevant sources. So it was necessary to add constants to queries to see the evolution of contacted sources with a growing number of sources.
@@ -114,6 +116,10 @@ WHERE {
 }
 ```
 
-Then, we apply the [ideal relevant sources algorithm](https://github.com/mhoangvslev/RSFB/wiki/Bases-ideas-:-Lead-to-RSFB#How-we-can-get-ideal-relevant-sources?)
+Then, we apply the [ideal relevant sources algorithm](https://github.com/mhoangvslev/RSFB/wiki/Bases-ideas-:-Lead-to-RSFB#how-we-can-get-ideal-relevant-sources) and we execute the query on our custom FedX engine with force relevant sources (and so with no execution of FedX algorithm) for each triple with the result we get in the previous step. So we have the ideal execution time and the number of relevant sources we want, we cannot get but we just can approach this performance.
+
+Moreover, we execute the query on our custom FedX engine without the force-relevant sources, and so with the execution of the FedX algorithm.
+
+## Experiments
 
 # Second idea: Data Alignment

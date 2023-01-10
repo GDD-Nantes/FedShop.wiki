@@ -80,6 +80,8 @@ Then we apply `DISTINCT` on each column:
 | Shop5 |  |
 | Shop6 |  |
 
+The above result is **all sources contact** for **each triple**.
+
 # First idea: Data Partitioning
 
 The first idea of building a federated benchmark is to generate only one file with [gMark](https://arxiv.org/pdf/1511.08386.pdf) with multiple `Vendor` and split all the triple to `Vendor`. One shop corresponds to one `Vendor` and all the linked triples are on the `Vendor`'s site. The other triples that are not linked to the `Vendor`'s site are considered as shared between all sites. If two `Vendor` sell the same `Product`, we add the sameAs predicate between these 2 `Product`. In the end, we have n+1 named graphs (n `Vendor` and 1 shared entities named graph). Moreover, with a config file, we tell to our custom FedX engine to consider a named graph as an endpoint, and all the named graphs and associate triples are stored in Virtuoso.

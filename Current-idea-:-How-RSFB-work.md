@@ -429,7 +429,7 @@ WHERE {
     ?product bsbm:productPropertyNumeric1 ?value1 . 
     
     # const ?constValue1 < ?value1
-	FILTER (?value1 > ?constValue1) 
+    FILTER (?value1 > ?constValue1) 
 }
 ORDER BY ?label
 LIMIT 10
@@ -437,6 +437,39 @@ LIMIT 10
 
 `# const ?ProductType` tells the `query_tranformer` to replace `?ProductType` with any result after executing this query.
 `# const ?constValue1 < ?value1` tells the `query_tranformer` to replace `?constValue1` any value that is smaller than `?value1` BUT if it's numerical attributes, we take a value in the lower quantile (0,25) (and for the opposite side, the upper quantile (0,75) ), else if it's a string value, we take the 10 most common words.
+
+For example, the previous query can be this injected query:
+
+```sparql
+PREFIX bsbm-inst: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/instances/>
+PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?product ?label
+WHERE { 
+    ?product rdfs:label ?label .
+    
+    # const bsbm:ProductType7
+    ?product a ?localProductType .
+    ?localProductType owl:sameAs bsbm:ProductType7 .
+
+    # const bsbm:ProductFeature4
+    ?product bsbm:productFeature ?localProductFeature1 . 
+    ?localProductFeature1 owl:sameAs bsbm:ProductFeature4 .
+
+    # const bsbm:ProductFeature1
+    ?product bsbm:productFeature ?localProductFeature2 . 
+    ?localProductFeature2 owl:sameAs bsbm:ProductFeature1 .
+    ?product bsbm:productPropertyNumeric1 ?value1 . 
+    
+    # const "842"^^xsd:integer < ?value1
+    FILTER (?value1 > "842"^^xsd:integer) 
+}
+ORDER BY ?label
+LIMIT 10
+```
 
 ### Important Notes:
 - When `FITLER` constraint follows the regular expression `FILTER\s+(.*)`, it will be disabled while replacing placeholders and restored for provenance queries. If `FILTER` follows `FILTER(.*)`, it will not be disabled while replacing placeholders. 

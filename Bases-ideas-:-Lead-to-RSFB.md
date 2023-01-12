@@ -1,3 +1,44 @@
+# Federated Query Processing
+
+We need a little context to understand the purpose of a Federated Benchmark. For example, we want to know all the US president, their party membership and news pages about them (query from [FedBench](https://ceur-ws.org/Vol-1597/PROFILES2016_paper6.pdf) paper):
+
+```sparql
+FedBench (CD3): Return all US presidents, their party membership and news pages about them.
+
+SELECT ?president ?party ?page 
+WHERE { 
+   ?president rdf:type dbpedia:President .   		         #TP1
+   ?president dbpedia:nationality dbpedia:United_States .        #TP2
+   ?president dbpedia:party ?party .  			         #TP3
+   ?x nyt:topicPage ?page .  				         #TP4
+   ?x owl:sameAs ?president .                                    #TP5
+}
+
+```
+
+We send this query to a Federated Query Engine, and it returns the result. For us, it's the same query engine as a query engine with only one source. But the Federated Query Engine do some step before returning the final result. Indeed, the Federated Query Engine first verifies if it's a valid SPARQL Query. Then, the Federated Query Engine retrieves all relevant sources for each triple. When he get all the relevant sources, who are necessary sources to answer the query, he queried all these sources. In the end, the Federated Query Engine merged with an integrated approach all these results. When it finishes, the Federated Query Engine sends the merged result to us. But all the existing Federated Query Engines do have not the same performance, because of their source selection algorithm. But how to compare them? To do this, we necessarily need a corresponding benchmark... a federated one. 
+
+## Why a new Federated Benchmark?
+
+Following the above table, it's necessary to have a new Federated Benchmark.
+
+| Federated Benchmark                                   | Type                                | Limitations                                                                                            |
+|-------------------------------------------------------|-------------------------------------|--------------------------------------------------------------------------------------------------------|
+| FedBench<br>LargeRDFBench                             | Real Data<br>Real Queries           | [Splodge] “Lack of scalability (few hand-picked datasets and queries)”                                 |
+| Partitioning SP2B (fedbench)<br>LUBM<br>BSBM (WodSim) | Synthetic Data<br>Synthetic Queries | [Splendid] “difficult to create partitions which resemble the characteristics of real world datasets.” |
+| Splodge<br>QFed<br>QTree                              | Real Data<br>Synthetic Queries      | [Splodge] “hard to produce path-join queries across different datasets” (with real data)               |
+
+The goal of RSFB have to be scalable, so with generated data to control the number of source, based on real use-cases and have a meaningful queries.
+
+## Challenge of building a Federated Benchmark
+
+The challenge of building a Federated Benchmark is that:
+- The graph generation time have to be fast, ideally linear to the number of product generated
+- Memory consumption is an issue, the generated graph may be huge
+- Of course, generated data have to be realistic
+- Generated queries should mix random queries and shop navigation queries
+- Automatic running of benchmark with automatic production of results can also be challenging
+
 # A little definition of metrics we used: What is a relevant source?
 
 Relevance sources are sources that are called by a triple to find a result. 
@@ -81,6 +122,8 @@ Then we apply `DISTINCT` on each column:
 | Shop6 |  |
 
 The above result is **all sources contact** for **each triple**.
+
+- **IMPORTANT:** The above content is the previous approach we have. Indeed, the only purpose of the following content is to show why our current idea is the best and **necessary** if we want to build a good Federated Benchmark.
 
 # First idea: Data Partitioning
 

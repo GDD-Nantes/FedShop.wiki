@@ -471,6 +471,39 @@ ORDER BY ?label
 LIMIT 10
 ```
 
+Then, from this injected query, we create a provenance query to get all the relevant sources, this is for metrics.
+
+```sparql
+PREFIX bsbm-inst: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/instances/>
+PREFIX bsbm: <http://www4.wiwiss.fu-berlin.de/bizer/bsbm/v01/vocabulary/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?product ?label
+WHERE { 
+    GRAPH ?tp1 { ?product rdfs:label ?label } .
+
+    # const bsbm:ProductType7
+    GRAPH ?tp2 { ?product a ?localProductType } .
+    GRAPH ?tp3 { ?localProductType owl:sameAs bsbm:ProductType7 } .
+
+    # const bsbm:ProductFeature4
+    GRAPH ?tp4 { ?product bsbm:productFeature ?localProductFeature1 } . 
+    GRAPH ?tp5 { ?localProductFeature1 owl:sameAs bsbm:ProductFeature4 } .
+
+    # const bsbm:ProductFeature1
+    GRAPH ?tp6 { ?product bsbm:productFeature ?localProductFeature2 } . 
+    GRAPH ?tp7 { ?localProductFeature2 owl:sameAs bsbm:ProductFeature1 } .
+    GRAPH ?tp8 { ?product bsbm:productPropertyNumeric1 ?value1 } . 
+    
+    # const "842"^^xsd:integer < ?value1
+    FILTER (?value1 > "842"^^xsd:integer) 
+}
+ORDER BY ?label
+LIMIT 10
+```
+
 ### Important Notes:
 - When `FITLER` constraint follows the regular expression `FILTER\s+(.*)`, it will be disabled while replacing placeholders and restored for provenance queries. If `FILTER` follows `FILTER(.*)`, it will not be disabled while replacing placeholders. 
 

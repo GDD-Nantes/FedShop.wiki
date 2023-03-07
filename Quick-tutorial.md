@@ -1,7 +1,9 @@
 In this section, we give brief instructions on how to use the benchmark on BSBM use case
 # Prerequisite
 
-- Install Docker, Compose (`> 2.15.1`), Miniconda
+- Install [Docker](https://docs.docker.com/get-docker/).
+
+- Install [Compose (`>= 2.16.0`)](https://github.com/docker/compose)
 
 - Miniconda:
 ```bash

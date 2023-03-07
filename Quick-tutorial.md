@@ -61,3 +61,47 @@ zip -r benchmark benchmark.zip
 cd experiments/bsbm/
 unzip benchmark.zip
 ```
+
+# Benchmark your engine:
+
+- Load our basic models and mark both the generation and evaluation phases as "completed":
+```bash
+python rsfb/benchmark.py generate experiments/bsbm/config.yaml --touch
+python rsfb/benchmark.py evaluate experiments/bsbm/config.yaml --touch
+```
+
+- Register tour engine's repo as a submodule:
+```bash
+cd engines
+git submodule add <link_to_your_repo>
+```
+
+- Update `config.yaml` and provide key/value pair if needed:
+
+```yaml
+evaluation:
+  n_attempts: 4
+  timeout: 600
+  engines:
+    fedx:
+      dir: "engines/FedX/target"
+    ...
+    <your_engine>:
+      <keyN>: <valueN>
+```
+
+- Make `<your_engine>.py`:
+```bash
+cd rsfb/engines/
+cp TemplateEngine.py <your_engine>.py
+```
+
+- Implement every function within `<your_engine>.py`.
+
+- Use evaluate command to benchmark your engine:
+```bash
+python rsfb/benchmark.py evaluate experiments/bsbm/config.yaml --clean metrics
+
+```
+
+- Compare to other engines using our Jupyter Notebook.

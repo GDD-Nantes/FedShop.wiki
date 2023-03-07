@@ -98,7 +98,7 @@ cp TemplateEngine.py <your_engine>.py
 
 - Implement every function within `<your_engine>.py`.
 
-- Use [evaluate command]() to benchmark your engine:
+- Use [evaluate command](https://github.com/mhoangvslev/RSFB/wiki/Quick-tutorial#generationevaluation) to benchmark your engine:
 ```bash
 python rsfb/benchmark.py evaluate experiments/bsbm/config.yaml --clean metrics
 

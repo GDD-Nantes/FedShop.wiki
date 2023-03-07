@@ -64,7 +64,7 @@ unzip benchmark.zip
 
 # Benchmark your engine:
 
-- Load our basic models and mark both the generation and evaluation phases as "completed":
+- [Load](https://github.com/mhoangvslev/RSFB/wiki/Quick-tutorial#saveload-model) our [basic model]() and mark both the generation and evaluation phases as "completed":
 ```bash
 python rsfb/benchmark.py generate experiments/bsbm/config.yaml --touch
 python rsfb/benchmark.py evaluate experiments/bsbm/config.yaml --touch
@@ -98,7 +98,7 @@ cp TemplateEngine.py <your_engine>.py
 
 - Implement every function within `<your_engine>.py`.
 
-- Use evaluate command to benchmark your engine:
+- Use [evaluate command]() to benchmark your engine:
 ```bash
 python rsfb/benchmark.py evaluate experiments/bsbm/config.yaml --clean metrics
 

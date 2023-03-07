@@ -15,27 +15,32 @@ pip install -r requirements.txt
 
 - Tweaks the parameters in `experiments/bsbm/config.yaml`
 
-# Generation
+# Generation/Evaluation
 
 - The general syntax is:
 
 ```bash
-python rsfb/benchmark.py generate experiments/bsbm/config.yaml --rerun-incomplete [OPTIONS]
+python rsfb/benchmark.py generate|evaluate experiments/bsbm/config.yaml --rerun-incomplete [OPTIONS]
 
 OPTIONS:
 --clean [benchmark|metrics|instances][+db]: clean the benchmark|metrics|instances then (optional) destroy all database containers
+--touch : mark a phase as "terminated" so snakemake would not rerun it.
 ```
 
 - Most used commands:
 
 ```bash
 
-# Continue the workflow if interupted 
-python rsfb/benchmark.py generate experiments/bsbm/config.yaml --rerun-incomplete
+# Continue the workflow if interrupted 
+python rsfb/benchmark.py generate|evaluate experiments/bsbm/config.yaml --rerun-incomplete
 
 # Delete everything and restart
-python rsfb/benchmark.py generate experiments/bsbm/config.yaml --rerun-incomplete --clean all
+python rsfb/benchmark.py generate|evaluate experiments/bsbm/config.yaml --rerun-incomplete --clean all
 
 # Keep the data but remove the intermediary artefacts and db containers.
 python rsfb/benchmark.py generate experiments/bsbm/config.yaml --rerun-incomplete --clean benchmark+db
+
+# Only remove the metrics files, applicable when you need to rerun some of the steps
+python rsfb/benchmark.py generate experiments/bsbm/config.yaml --rerun-incomplete --clean metrics
+
 ```

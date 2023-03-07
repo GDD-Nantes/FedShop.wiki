@@ -30,6 +30,8 @@ OPTIONS:
 - Most used commands:
 
 ```bash
+# Remove Snakemake log directory
+rm -rf .snakemake
 
 # Continue the workflow if interrupted 
 python rsfb/benchmark.py generate|evaluate experiments/bsbm/config.yaml --rerun-incomplete
@@ -43,4 +45,19 @@ python rsfb/benchmark.py generate experiments/bsbm/config.yaml --rerun-incomplet
 # Only remove the metrics files, applicable when you need to rerun some of the steps
 python rsfb/benchmark.py generate experiments/bsbm/config.yaml --rerun-incomplete --clean metrics
 
+```
+
+# Save/load model
+- The model, i.e, every artefact generated during data generation or engine evaluation phase can be packaged and shared.
+- To save a model:
+```bash
+# Save model
+cd experiments/bsbm/
+zip -r benchmark benchmark.zip
+```
+- To load a model:
+```bash
+# Load model
+cd experiments/bsbm/
+unzip benchmark.zip
 ```

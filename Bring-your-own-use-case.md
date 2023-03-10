@@ -1,9 +1,9 @@
 # Organization
 
-- Create a new directory under `experiments`:
+- Create a new directory `<your_use_case>` under `experiments`:
 
 ```
-.
+<your_use_case>
 ├── docker
 │   ├── generator.yml
 │   ├── ingest_batches.sh

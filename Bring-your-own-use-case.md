@@ -16,7 +16,7 @@
 │   ├── dataset
 │   ├── tmp
 │   ├── virtuoso
-│   └── watdiv
+│   └── watdiv                          # Place your WatDiv config here
 ├── queries
 │   ├── q01.provenance.opt              # Optional, handcrafted
 │   ├── q01.provenance.opt.comp         # Optional, handcrafted

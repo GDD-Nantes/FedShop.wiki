@@ -5,6 +5,8 @@ In this section, we give brief instructions on how to use the benchmark on BSBM 
 
 - Install [Compose (`>= 2.16.0`)](https://github.com/docker/compose)
 
+- Maven 3.6.3 with OpenJDK 11
+
 - Miniconda:
 ```bash
 conda create -n rsfb

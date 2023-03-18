@@ -5,6 +5,10 @@ In this section, we give brief instructions on how to use the benchmark on BSBM 
 
 - Install [Compose (`>= 2.16.0`)](https://github.com/docker/compose)
 
+```bash
+sudo wget https://github.com/docker/compose/releases/download/v2.16.0/docker-compose-linux-x86_64 -O /usr/bin/docker-compose
+```
+
 - Maven 3.6.3 with OpenJDK 11
 
 - Miniconda:

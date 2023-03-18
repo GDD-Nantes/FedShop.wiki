@@ -53,20 +53,31 @@ python rsfb/benchmark.py generate experiments/bsbm/config.yaml --rerun-incomplet
 
 ```
 
-# Save/load model
-- The model, i.e, every artefact generated during data generation or engine evaluation phase can be packaged and shared.
+# Save/load eval-model
+- The eval-model, i.e, every artefact generated during data generation or engine evaluation phase can be packaged and shared.
 - To save a model:
 ```bash
-# Save model
+# Save eval-model
 cd experiments/bsbm/
 zip -r benchmark benchmark.zip
 ```
-- To load a model:
+- To load a eval-model:
 ```bash
 # Load model
 cd experiments/bsbm/
 unzip benchmark.zip
 ```
+
+# Save/load gen-model
+- We release our gen-models + datasets [here](https://drive.google.com/drive/folders/1MeFc84gEjtk6EZy1623IdApAPX1odngh).
+- Download `dataset.zip`:
+
+```bash
+# Use gdown to download from GDrive
+# !pip install --quiet gdown==4.5.4 --no-cache-dir
+gdown 1qWZNkGq1DfuCaWeDx3kH3OPomcfyXw1z -O dataset.zip # large dataset
+```
+- Extract to
 
 # Benchmark your engine:
 

@@ -122,7 +122,7 @@ python rsfb/benchmark.py evaluate experiments/bsbm/config.yaml --clean metrics
 - Compare to other engines using our Jupyter Notebook.
 
 
-## Most used commands:
+# Most used commands:
 
 ```bash
 # Remove Snakemake log directory

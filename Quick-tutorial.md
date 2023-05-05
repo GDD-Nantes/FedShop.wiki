@@ -79,7 +79,7 @@ gdown 1qWZNkGq1DfuCaWeDx3kH3OPomcfyXw1z -O dataset.zip # large dataset
 ```
 - Extract to
 
-# Benchmark your engine:
+# Benchmark...
 
 - [Load](https://github.com/mhoangvslev/RSFB/wiki/Quick-tutorial#saveload-model) our [basic model]() and mark both the generation and evaluation phases as "completed":
 ```bash
@@ -87,7 +87,57 @@ python rsfb/benchmark.py generate experiments/bsbm/config.yaml --touch
 python rsfb/benchmark.py evaluate experiments/bsbm/config.yaml --touch
 ```
 
-- Register tour engine's repo as a submodule:
+## ...Existing engine
+
+- Fork an existing engine's repo to a new one
+- Register this new repo as a submodule:
+```bash
+cd engines
+git submodule add <link_to_forked_repo>
+```
+
+- Update `config.yaml` and provide key/value pair if needed:
+
+```yaml
+evaluation:
+  n_attempts: 4
+  timeout: 600
+  engines:
+    fedx:
+      dir: "engines/FedX/target"
+    ...
+    <forked_engine>:
+      <keyN>: <valueN>
+```
+
+- Make `<forked_engine>.py`:
+```bash
+cd rsfb/engines/
+cp TemplateEngine.py <forked_engine>.py
+```
+
+- Implement every function within `<forked_engine>.py`.
+
+- Use [evaluate command](https://github.com/mhoangvslev/RSFB/wiki/Quick-tutorial#generationevaluation) to benchmark an existing engine:
+```bash
+python rsfb/benchmark.py evaluate experiments/bsbm/config.yaml --clean metrics
+
+```
+
+- Compare to other engines using our Jupyter Notebook.
+
+> Be careful to retrieve the following metrics in the forked engine:
+> - query plan: If you're using an engine that used [RDF4J](https://github.com/eclipse/rdf4j), after your use the method prepareTupleQuery and before your use the method evaluate, you can just save the TupleQuery resulting of the method prepareQuery in a file. Moreover, the file who have the query plan must be called **query_plan.txt**
+> - source selection: If you're using an engine that used [RDF4J](https://github.com/eclipse/rdf4j), you need to find where the engine makes its source selection. An easy way to find it is to find where the engine links a StatementPattern object with a StatementSource object. Moreover, if the engine uses a data summary, the engine usually uses an ASK query after pruning the maximum source it can prune, so you can check where the engine executes an ASK query. Finally, the file who have the source selection must be called **source_selection.txt** and this file can be transformed into the Python script you created earlier.
+>> Make sure the ASK query is now a TupleQuery like the following example query:
+>> ```sparql
+>> SELECT * WHERE { ?s ?p ?o } LIMIT 1
+>> ```
+>> You can replace `?s`, `?p`, and `?o` with what the engine wants to ask if the endpoint has the triple like this or not.
+
+## ... Your engine
+
+- Register your engine's repo as a submodule:
 ```bash
 cd engines
 git submodule add <link_to_your_repo>

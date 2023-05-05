@@ -77,7 +77,7 @@ This launches the evaluation the FedShop workload over the different federations
 
 Our [jupyter notebook](Realistic_Synthetic_Federated.ipynb) is already written to read results and computes the diverse metrics.
 
-# Benchmark your engine:
+## Benchmark your engine:
 
 - [Load](https://github.com/mhoangvslev/RSFB/wiki/Quick-tutorial#saveload-model) our [basic model]() and mark both the generation and evaluation phases as "completed":
 ```bash

@@ -62,7 +62,7 @@ Please note:
 
 As the number of federation members can be high, having a SPARQL endpoint per federation member becomes hard. We ingested all shops and rating sites over a single Virtuoso server as Virtual Endpoints,i.e.,  each shop and rating site has its own Virtual SPARQL endpoint. The different configurations relative to Batch(i) are available to configure a given federated-query engine. It is possible at this stage to run all FedShop Benchmark with [Kobe](https://github.com/semagrow/kobe). However, we also provide a benchmark runner based on Snakemake that is convenient for managing failures during the execution of the benchmark.
 
-Federated-query engines must implement a [[template|rsfb/engines/TemplateEngine.py]] to be integrated into the evaluation workflow. Many templates are already written in [`rsfb/engines/`](rsfb/engines/). Once integrated, 
+Federated-query engines must implement a [[rsfb/engines/TemplateEngine.py]] to be integrated into the evaluation workflow. Many templates are already written in [`rsfb/engines/`](rsfb/engines/). Once integrated, 
 the engine to be tested must be declared in `experiments/bsbm/config.yaml` to run.
 
 The following command allows to launch the evaluation:

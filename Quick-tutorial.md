@@ -22,11 +22,11 @@ pip install -r requirements.txt
 
 # FedShop Data Generator
 
-The FedShop Data Generator is defined as three  [WatDiv](https://dsg.uwaterloo.ca/watdiv/) template models in [experiments/bsbm/model](experiments/bsbm/model/). These models follow the [BSBM](http://wbsg.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/) specification as closely as possible. Using WatDiv models allows to changing the schema easily through the configuration file [`experiments/bsbm/config.yaml`](experiments/bsbm/config.yaml).
+The FedShop Data Generator is defined as three  [WatDiv](https://dsg.uwaterloo.ca/watdiv/) template models in [experiments/bsbm/model](../blob/main/experiments/bsbm/model/). These models follow the [BSBM](http://wbsg.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/) specification as closely as possible. Using WatDiv models allows to changing the schema easily through the configuration file [`experiments/bsbm/config.yaml`](../blob/main/experiments/bsbm/config.yaml).
 
-Most of the parameters of FedShop are set in [`experiments/bsbm/config.yaml`](experiments/bsbm/config.yaml). It includes the number of products to generate, the number of vendors and rating sites. 
+Most of the parameters of FedShop are set in [`experiments/bsbm/config.yaml`](../blob/main/experiments/bsbm/config.yaml). It includes the number of products to generate, the number of vendors and rating sites. 
 
-Basic statistics about the default configuration of FedShop are available in the [jupyter notebook](Realistic_Synthetic_Federated.ipynb)
+Basic statistics about the default configuration of FedShop are available in the [jupyter notebook](../blob/main/Realistic_Synthetic_Federated.ipynb)
 
 ## Generate Datasets and Queries
 
@@ -62,7 +62,7 @@ Please note:
 
 As the number of federation members can be high, having a SPARQL endpoint per federation member becomes hard. We ingested all shops and rating sites over a single Virtuoso server as Virtual Endpoints,i.e.,  each shop and rating site has its own Virtual SPARQL endpoint. The different configurations relative to Batch(i) are available to configure a given federated-query engine. It is possible at this stage to run all FedShop Benchmark with [Kobe](https://github.com/semagrow/kobe). However, we also provide a benchmark runner based on Snakemake that is convenient for managing failures during the execution of the benchmark.
 
-Federated-query engines must implement a [template](../blob/main/rsfb/engines/TemplateEngine.py) to be integrated into the evaluation workflow. Many templates are already written in [`rsfb/engines/`](rsfb/engines/). Once integrated, 
+Federated-query engines must implement a [template](../blob/main/rsfb/engines/TemplateEngine.py) to be integrated into the evaluation workflow. Many templates are already written in [`rsfb/engines/`](../blob/main/rsfb/engines/). Once integrated, 
 the engine to be tested must be declared in `experiments/bsbm/config.yaml` to run.
 
 The following command allows to launch the evaluation:
@@ -75,11 +75,11 @@ OPTIONS:
 ```
 This launches the evaluation the FedShop workload over the different federations Batch(i) with the federated-query engines declared in experiments/bsbm/config.yaml. As for the generation, this process is long and complex and is managed by Snakemake. The evaluation rules are declared in experiments/bsbm/evaluate.smk. All the results are produced under experiments/bsbm/benchmark/evaluation.
 
-Our [jupyter notebook](Realistic_Synthetic_Federated.ipynb) is already written to read results and computes the diverse metrics.
+Our [jupyter notebook](../blob/main/Realistic_Synthetic_Federated.ipynb) is already written to read results and computes the diverse metrics.
 
 ## Benchmark your engine
 
-- [Load](https://github.com/mhoangvslev/RSFB/wiki/Quick-tutorial#saveload-model) our [basic model]() and mark both the generation and evaluation phases as "completed":
+- [Load](https://github.com/mhoangvslev/RSFB/wiki/Quick-tutorial#saveload-model) our **basic model** and mark both the generation and evaluation phases as "completed":
 ```bash
 python rsfb/benchmark.py generate experiments/bsbm/config.yaml --touch
 python rsfb/benchmark.py evaluate experiments/bsbm/config.yaml --touch

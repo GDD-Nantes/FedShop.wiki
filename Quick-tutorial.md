@@ -7,11 +7,12 @@ In this section, we give brief instructions on how to use the benchmark on BSBM 
 
 ```bash
 sudo wget https://github.com/docker/compose/releases/download/v2.16.0/docker-compose-linux-x86_64 -O /usr/bin/docker-compose
+sudo chmod a+x /usr/bin/docker-compose
 ```
 
-- Maven 3.6.3 with OpenJDK 11
+- Maven using [MVNVM](https://mvnvm.org/) with OpenJDK 11
 
-- Miniconda:
+- Anaconda/Miniconda:
 ```bash
 conda create -n rsfb
 conda activate rsfb
@@ -19,19 +20,43 @@ conda install python=3.8
 pip install -r requirements.txt
 ```
 
-- Tweaks the parameters in `experiments/bsbm/config.yaml`
+## FedShop Data Generator
 
-# Generation/Evaluation
+The FedShop Data Generator is defined as three  [WatDiv](https://dsg.uwaterloo.ca/watdiv/) template models in [experiments/bsbm/model](experiments/bsbm/model/). These models follow the [BSBM](http://wbsg.informatik.uni-mannheim.de/bizer/berlinsparqlbenchmark/) specification as closely as possible. Using WatDiv models allows to changing the schema easily through the configuration file [`experiments/bsbm/config.yaml`](experiments/bsbm/config.yaml).
 
-- The general syntax is:
+Most of the parameters of FedShop are set in [`experiments/bsbm/config.yaml`](experiments/bsbm/config.yaml). It includes the number of products to generate, the number of vendors and rating sites. 
+
+Basic statistics about the default configuration of FedShop are available in the [jupyter notebook](Realistic_Synthetic_Federated.ipynb)
+
+## Generate Datasets and Queries
+
+Once `config.yaml` properly set, you can launch the generation of the FedShop benchmark with the following command:
 
 ```bash
-python rsfb/benchmark.py generate|evaluate experiments/bsbm/config.yaml --rerun-incomplete [OPTIONS]
+python rsfb/benchmark.py generate experiments/bsbm/config.yaml  [OPTIONS]
 
 OPTIONS:
 --clean [benchmark|metrics|instances][+db]: clean the benchmark|metrics|instances then (optional) destroy all database containers
 --touch : mark a phase as "terminated" so snakemake would not rerun it.
 ```
+
+Such a process is very long and complex. All the artefacts produced during generation are created under `experiment/bsbm`. Datasets are created under `experiments/bsbm/model/dataset`, and queries under `experiments/bsbm/benchmark/generation`.
+
+The overall workflow for FedShop generation is as follows:
+* Create the catalogue of products (200000 by default)
+* Batch(0)= Create 10 autonomous vendors and 10 autonomous rating sites sharing products from the catalogue (products are replicated with local URL per vendors and rating sites). The distribution law can be controlled with parameters declared in `experiments/bsbm/config.yaml` 
+* Workload = Instantiate the 12 template queries with 10 different random place-holders, such that each query return results.
+* Compute the minimal source assignment of each of the 120 queries of the Workload on Batch(0)
+* For `i` from 1 to 9
+  * `Batch(i)` = `Batch(i-1)` + 10 new vendors + 10 rating sites
+  * Compute the minimal source assignment for each query of the Workload over Batch(i)
+
+We finished this process with a federation of 200 different federation members. All information about Batch(i) are stored in `experiments/bsbm/model/dataset/`.This overall workflow can be changed thanks to parameters declared in experiments/bsbm/config.yaml 
+
+Please note:
+* The workflow is managed with the [Snakemake](https://snakemake.readthedocs.io/en/stable/) workflow management system. It allows the creation of reproducible and scalable data analyses. The Snakemake files are located in experiments/bsbm/*.smk.
+* The generation of queries and the computation of minimal source assignments requires [Virtuoso](https://github.com/openlink/virtuoso-opensource)
+* The dataset generation is realized with many calls to [Watdiv](https://dsg.uwaterloo.ca/watdiv/). WatDiv is marginally updated and is available [here](https://github.com/mhoangvslev/watdiv/tree/e50cc38a28c79b73706ab3ee6f4d0340eedeee3f). It has been integrated into this GitHub repository as a submodule.
 
 # Evaluate federated-query engines using FedShop
 

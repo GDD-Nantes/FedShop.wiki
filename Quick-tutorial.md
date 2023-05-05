@@ -33,52 +33,6 @@ OPTIONS:
 --touch : mark a phase as "terminated" so snakemake would not rerun it.
 ```
 
-- Most used commands:
-
-```bash
-# Remove Snakemake log directory
-rm -rf .snakemake
-
-# Continue the workflow if interrupted 
-python rsfb/benchmark.py generate|evaluate experiments/bsbm/config.yaml --rerun-incomplete
-
-# Delete everything and restart
-python rsfb/benchmark.py generate|evaluate experiments/bsbm/config.yaml --rerun-incomplete --clean all
-
-# Keep the data but remove the intermediary artefacts and db containers.
-python rsfb/benchmark.py generate experiments/bsbm/config.yaml --rerun-incomplete --clean benchmark+db
-
-# Only remove the metrics files, applicable when you need to rerun some of the steps
-python rsfb/benchmark.py generate experiments/bsbm/config.yaml --rerun-incomplete --clean metrics
-
-```
-
-# Save/load eval-model
-- The eval-model, i.e, every artefact generated during data generation or engine evaluation phase can be packaged and shared.
-- To save a model:
-```bash
-# Save eval-model
-cd experiments/bsbm/
-zip -r benchmark benchmark.zip
-```
-- To load a eval-model:
-```bash
-# Load model
-cd experiments/bsbm/
-unzip benchmark.zip
-```
-
-# Save/load gen-model
-- We release our gen-models + datasets [here](https://drive.google.com/drive/folders/1MeFc84gEjtk6EZy1623IdApAPX1odngh).
-- Download `dataset.zip`:
-
-```bash
-# Use gdown to download from GDrive
-# !pip install --quiet gdown==4.5.4 --no-cache-dir
-gdown 1qWZNkGq1DfuCaWeDx3kH3OPomcfyXw1z -O dataset.zip # large dataset
-```
-- Extract to
-
 # Evaluate federated-query engines using FedShop
 
 As the number of federation members can be high, having a SPARQL endpoint per federation member becomes hard. We ingested all shops and rating sites over a single Virtuoso server as Virtual Endpoints,i.e.,  each shop and rating site has its own Virtual SPARQL endpoint. The different configurations relative to Batch(i) are available to configure a given federated-query engine. It is possible at this stage to run all FedShop Benchmark with [Kobe](https://github.com/semagrow/kobe). However, we also provide a benchmark runner based on Snakemake that is convenient for managing failures during the execution of the benchmark.

@@ -77,7 +77,7 @@ This launches the evaluation the FedShop workload over the different federations
 
 Our [jupyter notebook](Realistic_Synthetic_Federated.ipynb) is already written to read results and computes the diverse metrics.
 
-## Benchmark your engine:
+## Benchmark your engine
 
 - [Load](https://github.com/mhoangvslev/RSFB/wiki/Quick-tutorial#saveload-model) our [basic model]() and mark both the generation and evaluation phases as "completed":
 ```bash
@@ -122,7 +122,7 @@ python rsfb/benchmark.py evaluate experiments/bsbm/config.yaml --clean metrics
 - Compare to other engines using our Jupyter Notebook.
 
 
-# Most used commands:
+# Most used commands
 
 ```bash
 # Remove Snakemake log directory

@@ -1,0 +1,13 @@
+In this section, we describe how engines are integrated into the workflow for benchmarking. Although each engine has its specific challenge, we will demonstrate how we integrate FedX.
+
+# General workflow
+- First
+- Second
+- ...
+
+# Prepare your engine
+- Register your engines as submodules ...
+- Engines are required to produce the following files ...
+
+# Integrate your engine into Snakemake workflow:
+- ...

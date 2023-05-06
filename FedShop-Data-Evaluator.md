@@ -1,4 +1,4 @@
-In this section, we describe how engines are integrated into the workflow for benchmarking. Although each engine has its specific challenge, we will demonstrate how we integrate FedX.
+In this section, we describe how engines are integrated into the workflow for benchmarking. Although each engine has its specific challenge, we will demonstrate how we integrate [FedX](https://github.com/Yotlan/FedX/blob/master/src/main/java/org/example/FedX.java).
 
 # General workflow
 

@@ -88,7 +88,7 @@ os.chdir(oldcwd)
       - out_source_selection is the file we want to write in the source selection the engine does for the executed query (and for each triples patterns)
       - query_plan is the file we want to write in the query plan the engine chooses to execute
       - stats is the file we want to write all the metrics we want to evaluate and compare with other engines
-      - force_source_selection is the CSV file we put to force the source selection with only FedX (e.g. (fedx_tpwss.py)[../blob/main/rsfb/engines/fedx_tpwss.py]
+      - force_source_selection is the CSV file we put to force the source selection with only FedX (e.g. [fedx_tpwss.py](../blob/main/rsfb/engines/fedx_tpwss.py))
       - batch_id is the current batch id who execute the query
       - noexec is a boolean to choose if we want to execute the query or not. The goal of this parameters is to just retrieve some metrics like number of ask, source, ...
       - Below is an example of implementation of the run_benchmark method

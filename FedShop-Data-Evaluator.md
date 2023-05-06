@@ -80,8 +80,130 @@ os.chdir(oldcwd)
 > SELECT * { ?s ?p ?o } LIMIT 1
 > ```
 > Where `?s`, `?p`, and `?o` can be replaced by what the engine wants to ask specifically
+   - run_benchmark(ctx: click.Context, eval_config, engine_config, query, out_result, out_source_selection, query_plan, stats, force_source_selection, batch_id, noexec)
+      - eval_config is the parameters for the YAML configuration file
+      - engine_config is the configuration file created with the generate_config_file method
+      - query is the query we want to execute
+      - out_result is the file we want to write in the result of the query we execute
+      - out_source_selection is the file we want to write in the source selection the engine does for the executed query (and for each triples patterns)
+      - query_plan is the file we want to write in the query plan the engine chooses to execute
+      - stats is the file we want to write all the metrics we want to evaluate and compare with other engines
+      - force_source_selection is the CSV file we put to force the source selection with only FedX (e.g. (fedx_tpwss.py)[../blob/main/rsfb/engines/fedx_tpwss.py]
+      - batch_id is the current batch id who execute the query
+      - noexec is a boolean to choose if we want to execute the query or not. The goal of this parameters is to just retrieve some metrics like number of ask, source, ...
+      - Below is an example of implementation of the run_benchmark method
+```python
+config = load_config(eval_config)
+app_config = config["evaluation"]["engines"]["fedx"]
+app = app_config["dir"]
+jar = os.path.join(app, "FedX-1.0-SNAPSHOT.jar")
+lib = os.path.join(app, "lib/*")
+timeout = int(config["evaluation"]["timeout"])
 
-- Engines are required to produce the following files ...
+args = [engine_config, query, out_result, out_source_selection, query_plan, str(timeout), force_source_selection]
+args = " ".join(args)
+cmd = f'java -classpath "{jar}:{lib}" org.example.FedX {args}'.strip()
+    
+fedx_proc = subprocess.Popen(cmd, shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+try:        
+    fedx_proc.wait(timeout)
+    if fedx_proc.returncode == 0:
+        logger.info(f"{query} benchmarked sucessfully")
+        if os.stat(out_result).st_size == 0:
+            logger.error(f"{query} yield no results!")
+            write_empty_result(out_result)
+            raise RuntimeError(f"{query} yield no results!")
+        create_stats(stats)
+    else:
+        logger.error(f"{query} reported error")    
+        write_empty_result(out_result)
+        if not os.path.exists(stats):
+            create_stats(stats, "error_runtime")                  
+except subprocess.TimeoutExpired: 
+    logger.exception(f"{query} timed out!")
+    create_stats(stats, "timeout")
+    write_empty_result(out_result)                   
+finally:
+    os.system('pkill -9 -f "FedX-1.0-SNAPSHOT.jar"')
+```
+> To use the logger and write_empty_result, create_stats and load_config methods, you need to write these lines before
+> ```python
+> from utils import load_config, rsfb_logger, str2n3, write_empty_result, create_stats
+> logger = rsfb_logger(Path(__file__).name)
+> ```
+> Moreover, when you create your Python subprocess, it's important to set the STDOUT to `/dev/null` by assigning STDOUT to subprocess.DEVNULL and you can simply redirect the STDERR listener to STDOUT (so to `/dev/null`) by assigning STDERR to subprocess.STDOUT
+   - transform_results(infile, outfile)
+      - infile is the original result file
+      - outfile is the CSV file that the workflow wants to have
+      - Below is an example of the implementation of the method
+```python
+if os.stat(infile).st_size == 0:
+    Path(outfile).touch()
+    return
+            
+with open(infile, "r") as in_fs:
+    records = []
+    for line in in_fs.readlines():            
+        bindings = re.sub(r"(\[|\])", "", line.strip()).split(";")
+        record = dict()
+        for binding in bindings:
+            b = binding.split("=")
+            key = b[0]
+            value = "".join(b[1:])
+            value = re.sub(r"\"(.*)\"(\^\^|@).*", r"\1", value)
+            value = value.replace('"', "")
+            record[key] = value
+        records.append(record)
+            
+    result = pd.DataFrame.from_records(records)
+    result.to_csv(outfile, index=False)
+```
+> All the above method do is to make a CSV version of the raw result FedX can give
+
+   - transform_provenance(infile, outfile, prefix_cache)
+      - infile is the original source selection file
+      - outfile is the CSV file that the workflow wants to have
+      - prefix_cache is a JSON file that can links a full subject, predicate, or object to his shortened version
+      - Below is an example of the implementation of the method
+```python
+in_df = pd.read_csv(infile)
+    
+with open(prefix_cache, "r") as prefix_cache_fs, open(os.path.join(Path(prefix_cache).parent, "provenance.sparql.comp"), "r") as comp_fs:
+    prefix2alias = json.load(prefix_cache_fs)    
+    composition = json.load(comp_fs)
+    inv_composition = {f"{' '.join(v)}": k for k, v in composition.items()}
+                        
+    in_df["triple"] = in_df["triple"].apply(extract_triple)
+    in_df["tp_name"] = in_df["triple"].apply(lookup_composition)
+    in_df["tp_number"] = in_df["tp_name"].str.replace("tp", "", regex=False).astype(int)
+    in_df.sort_values("tp_number", inplace=True)
+    in_df["source_selection"] = in_df["source_selection"].apply(extract_source_selection)
+
+    # If unequal length (as in union, optional), fill with nan
+    max_length = in_df["source_selection"].apply(len).max()
+    in_df["source_selection"] = in_df["source_selection"].apply(pad)
+        
+    out_df = in_df.set_index("tp_name")["source_selection"] \
+        .to_frame().T \
+        .apply(pd.Series.explode) \
+        .reset_index(drop=True) 
+    out_df.to_csv(outfile, index=False
+```
+> All the method above do is convert a result file that looks like a map of StatementPattern links to StatementSource to a CSV file we can fully exploit. Moreover, below you can see an example of a CSV file created by the method above:
+> ```csv
+> tp1,tp2,tp3
+> http://www.vendor0.fr/,http://www.vendor6.fr/,http://www.ratingsite2.fr/
+> ```
+- The full implementation of FedX's Python method is available [here](../blob/main/rsfb/engines/fedx.py)
+
+- Engines are required to produce the following files
+   - results.txt
+   - source_selection.txt
+   - source_selection_time.txt
+   - query_plan.txt
+   - planning_time.txt
+   - ask.txt
+   - error.txt (optional, and only if an engine failed during execution or timeout)
 
 # Integrate your engine into Snakemake workflow:
 

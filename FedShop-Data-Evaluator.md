@@ -197,13 +197,10 @@ with open(prefix_cache, "r") as prefix_cache_fs, open(os.path.join(Path(prefix_c
 - The full implementation of FedX's Python method is available [here](../blob/main/rsfb/engines/fedx.py)
 
 - Engines are required to produce the following files
-   - results.txt
-   - source_selection.txt
-   - source_selection_time.txt
+   - results.csv
+   - source_selection.csv
    - query_plan.txt
-   - planning_time.txt
-   - ask.txt
-   - error.txt (optional, and only if an engine failed during execution or timeout)
+   - stats.csv
 
 # Integrate your engine into Snakemake workflow:
 

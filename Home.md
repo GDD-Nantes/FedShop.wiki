@@ -1,9 +1,9 @@
 Welcome to the FedShop wiki!
 
 # Table of contents
-1. [Quick tutorial](https://github.com/mhoangvslev/FedShop/wiki/Quick-tutorial)
-2. [Data Generator](https://github.com/mhoangvslev/FedShop/wiki/FedShop-Data-Generator)
-3. [Data Evaluator](https://github.com/mhoangvslev/FedShop/wiki/FedShop-Data-Evaluator)
+1. [Quick tutorial](https://github.com/mhoangvslev/FedShop/wiki/1.-Quick-tutorial)
+2. [Data Generator](https://github.com/mhoangvslev/FedShop/wiki/2.-FedShop-Data-Generator)
+3. [Runner](https://github.com/mhoangvslev/FedShop/wiki/3.-FedShop-Runner)
 
 # Basic statistics
 

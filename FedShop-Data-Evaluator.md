@@ -204,4 +204,45 @@ with open(prefix_cache, "r") as prefix_cache_fs, open(os.path.join(Path(prefix_c
 
 # Integrate your engine into Snakemake workflow:
 
-- ...
+- One of the easiest ways to integrate your engine into Snakemake workflow is to use [RDF4J](https://github.com/eclipse/rdf4j). 
+- Engines are required to produce the following files
+   - results.txt
+   - source_selection.txt
+   - source_selection_time.txt
+   - planning_time.txt
+   - execution_time.txt
+   - query_plan.txt
+   - error.txt (Optional and only if the query failed during execution or timeout)
+      - For settings the timeout with [RDF4J](https://github.com/eclipse/rdf4j) you can simply use the method `TupleQuery.setMaxExecutionTime(timeout_in_ms)` after you calls the method `prepareTupleQuery`
+- Create the file query_plan.txt 
+   - With [RDF4J](https://github.com/eclipse/rdf4j), when you use the method `prepareTupleQuery` you can write the result of this method, who was a TupleQuery object, into the file query_plan.txt, who's needed by Snakemake workflow. 
+- Create the file source_selection.txt
+   - You need to find where your engine assigns StatementPattern with StatementSource. In most cases, even if your engine uses a data summary, so your engine prunes sources before assigning them to StatementPattern, all the assigning job is done when you use the ASK query to ask if a specific endpoint has a specific triple pattern. In [RDF4J](https://github.com/eclipse/rdf4j), you can search where your engine calls the method `prepareBooleanQuery` (who's the method assigned to ASK queries) and made the change of `ASK {...}` to `SELECT * WHERE {...} LIMIT 1` and take care to return the result of `TupleQuery.hasNext()`
+- Create the file source_selection_time.txt
+   - After you find where the engine does the source selection, you can simply use `System.currentTimeMillis()` before and after the execution of the source selection, and write it into source_selection_time.txt file (who's in the same folder as stats.csv will be).
+- Create the file planning_time.txt
+   - You need to find where your engine makes the plan of the query. In most cases, the plan is done before the execution of the query, and after the source selection.
+- Create the file execution_time.txt
+   - After you use `prepareTupleQuery` and `setMaxExecutionTime`, before and after you use `evaluate` method on the result TupleQuery, **and after you retrieve the result**, you can use `System.currentTimeMillis()` and write it into execution_time.txt.
+      - To avoid use of while loop with `TupleQuery.hasNext()`, you can simply specify in the evaluate method a ResultHandler. It recommended to use the `SPARQLResultsCSVWriter`. Below you can see an example of who to use `SPARQLResultsCSVWriter` with a try resource
+```java
+try (OutputStream resultOutputStream = new FileOutputStream(resultfile)) {
+	tupleQuery.evaluate(new SPARQLResultsCSVWriter(resultOutputStream));
+	long runTime = System.currentTimeMillis() - startTime;
+
+	try (BufferedWriter execTimeWriter = new BufferedWriter(new FileWriter(execTimeFile))) {
+		execTimeWriter.write(String.valueOf(runTime));
+	}
+} catch (QueryInterruptedException e) {
+	if (e.getMessage().equals("Query evaluation took too long")) {
+		try (BufferedWriter exceptionWriter = new BufferedWriter(new FileWriter(errorFile))) {
+			exceptionWriter.write("timeout");
+		}
+	}
+}
+```
+> When you want to write something, it's recommended to use a try resource (basically a try-catch handler) and a `BufferedWriter` because it can write in a concurrence environment, and so avoid concurrency problems.
+- Create the file results.txt
+   - As we see earlier, you can use a while loop with `hasNext()` method, or you can use a more simple way with `SPARQLResultsCSVWriter` with an `OutputStream` in parameters, which is just a `FileOutputStream`.
+- Create the file error.txt
+   - As we see earlier, you can write the reason for the failure of the query in a file, and then the Python scripts write it into stats.csv file, instead of execution_time which is null because of the failure.

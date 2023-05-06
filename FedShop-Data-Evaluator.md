@@ -36,7 +36,7 @@ In this section, we describe how engines are integrated into the workflow for be
    - You need to find where your engine makes the plan of the query. In most cases, the plan is done before the execution of the query, and after the source selection.
 - Create the file execution_time.txt
    - After you use `prepareTupleQuery` and `setMaxExecutionTime`, before and after you use `evaluate` method on the result TupleQuery, **and after you retrieve the result**, you can use `System.currentTimeMillis()` and write it into execution_time.txt.
-      - To avoid use of while loop with `TupleQuery.hasNext()`, you can simply specify in the evaluate method a ResultHandler. It recommended to use the `SPARQLResultsCSVWriter`. Below you can see an example of who to use `SPARQLResultsCSVWriter` with a try resource
+      - To avoid use of while loop with `TupleQuery.hasNext()`, you can simply specify in the evaluate method a ResultHandler. It recommended to use the `SPARQLResultsCSVWriter`. Below you can see an example of who to use `SPARQLResultsCSVWriter` with a [try-resource structure](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html)
 ```java
 try (OutputStream resultOutputStream = new FileOutputStream(resultfile)) {
 	tupleQuery.evaluate(new SPARQLResultsCSVWriter(resultOutputStream));
@@ -53,7 +53,6 @@ try (OutputStream resultOutputStream = new FileOutputStream(resultfile)) {
 	}
 }
 ```
-> When you want to write something, it's recommended to use a try resource (basically a try-catch handler) and a `BufferedWriter` because it can write in a concurrence environment, and so avoid concurrency problems.
 - Create the file results.txt
    - As we see earlier, you can use a while loop with `hasNext()` method, or you can use a more simple way with `SPARQLResultsCSVWriter` with an `OutputStream` in parameters, which is just a `FileOutputStream`.
 - Create the file error.txt

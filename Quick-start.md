@@ -25,7 +25,7 @@ docker exec -it fedshop /bin/bash
 ```bash
 git fetch && git reset --hard origin/main --recurse-submodules
 ```
-# Launch a miniature version of FedShop:
+# Launch a miniature version of FedShop
 
 For this tutorial, we provide a scaled-down version of FedShop in [`config_small.yaml`](https://github.com/GDD-Nantes/FedShop/blob/main/experiments/bsbm/config_small.yaml). This setup creates:
 * 2 configurations:

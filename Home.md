@@ -7,6 +7,10 @@ If you want to launch a miniature version of FedShop, the [Quick start section](
 2. [Data Generator](https://github.com/GDD-Nantes/FedShop/wiki/2.-FedShop-Data-Generator)
 3. [Runner](https://github.com/GDD-Nantes/FedShop/wiki/3.-FedShop-Runner)
 
+# FedShop results
+
+To replicate our results, you can refer to [this section](https://github.com/GDD-Nantes/FedShop/wiki/Reproducing-FedShop-Results:-A-Step-by-Step-Guide) for a step-by-step guide.
+
 
 
 

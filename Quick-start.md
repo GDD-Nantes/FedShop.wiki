@@ -23,7 +23,7 @@ docker exec -it fedshop /bin/bash
 - **IMPORTANT**: Update the FedShop repository within the container
 
 ```bash
-git fetch && git reset --hard origin/main
+git fetch && git reset --hard origin/main --recurse-submodules
 ```
 # Launch a miniature version of FedShop:
 

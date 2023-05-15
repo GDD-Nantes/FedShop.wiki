@@ -20,7 +20,7 @@ docker run --detach --privileged --network host --name fedshop \
 docker exec -it fedshop /bin/bash
 ```
 
-- **IMPORTANT** Update the FedShop repository within the container
+- **IMPORTANT**: Update the FedShop repository within the container
 
 ```bash
 git fetch && git reset --hard origin/main

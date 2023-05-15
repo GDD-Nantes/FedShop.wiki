@@ -1,4 +1,6 @@
-In this section, you'll find step-by-step instructions for setting up and running a small benchmark. If you're looking to expand FedShop by adding more engines or incorporating your own use case, we recommend checking out the [Quick tutorial section](https://github.com/GDD-Nantes/FedShop/wiki/1.-Quick-tutorial) for further guidance.
+In this section, you'll find step-by-step instructions for setting up and running a small benchmark. If you're looking to expand FedShop by adding more engines or incorporating your own use case, we recommend checking out the [Quick tutorial section](https://github.com/GDD-Nantes/FedShop/wiki/1.-Quick-tutorial) for further guidance. 
+
+If you would like to reproduce the results obtained in FedShop, you can refer to [this section](https://github.com/GDD-Nantes/FedShop/wiki/Reproducing-FedShop-Results:-A-Step-by-Step-Guide).
 
 # Setup FedShop
 For easy and efficient deployment of FedShop, we offer a containerized version of the platform available on [Dockerhub](https://hub.docker.com/r/minhhoangdang/fedshop/tags).

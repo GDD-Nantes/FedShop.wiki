@@ -1,10 +1,11 @@
 Welcome to the FedShop wiki!
 
+If you want to launch a miniature version of FedShop, the [Quick start section](https://github.com/GDD-Nantes/FedShop/wiki/Quick-start) would be a good place to start. Additionally, if you are interested in learning more about configuring the FedShop data and queries generator, as well as integrating engines into FedShop, the [Table of contents](https://github.com/GDD-Nantes/FedShop/wiki#table-of-contents) would be a valuable resource.
+
 # Table of contents
-0. [Quick start](https://github.com/mhoangvslev/FedShop/wiki/0.-Quick-start)
-1. [Quick tutorial](https://github.com/mhoangvslev/FedShop/wiki/1.-Quick-tutorial)
-2. [Data Generator](https://github.com/mhoangvslev/FedShop/wiki/2.-FedShop-Data-Generator)
-3. [Runner](https://github.com/mhoangvslev/FedShop/wiki/3.-FedShop-Runner)
+1. [Quick tutorial](https://github.com/GDD-Nantes/FedShop/wiki/1.-Quick-tutorial)
+2. [Data Generator](https://github.com/GDD-Nantes/FedShop/wiki/2.-FedShop-Data-Generator)
+3. [Runner](https://github.com/GDD-Nantes/FedShop/wiki/3.-FedShop-Runner)
 
 
 

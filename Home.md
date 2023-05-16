@@ -4,7 +4,7 @@ If you want to launch a miniature version of FedShop, the [Quick start section](
 
 # Table of contents
 1. [Quick start](https://github.com/GDD-Nantes/FedShop/wiki/1.-Quick-start)
-2. [Reproducing Paper Results: A Step-by-Step Guide](https://github.com/GDD-Nantes/FedShop/wiki/2.-Reproducing-Paper-Results:-A-Step-by-Step-Guide)
+2. [Reproducing Paper Results](https://github.com/GDD-Nantes/FedShop/wiki/2.-Reproducing-Paper-Results:-A-Step-by-Step-Guide)
 3. [Quick tutorial](https://github.com/GDD-Nantes/FedShop/wiki/3.-Quick-tutorial)
 4. [Data Generator](https://github.com/GDD-Nantes/FedShop/wiki/4.-FedShop-Data-Generator)
 5. [Runner](https://github.com/GDD-Nantes/FedShop/wiki/5.-FedShop-Runner)

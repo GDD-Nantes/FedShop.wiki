@@ -62,7 +62,7 @@ More options for calling FedShop generator:
 ```python rsfb/benchmark.py generate --help```
 
 
-3. Evaluate FedShop on some engines (FedX and our Reference Source Assignement (RSA))
+3. Evaluate FedShop
 ```bash
 python rsfb/benchmark.py evaluate experiments/bsbm/config.yaml
 # /tmp/experiments/bsbm/benchmark/evaluation
